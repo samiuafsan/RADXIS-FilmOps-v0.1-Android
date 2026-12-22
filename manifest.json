@@ -1,0 +1,19 @@
+
+{
+  "id": "./",
+  "name": "RADXIS FilmOps",
+  "short_name": "FilmOps",
+  "description": "RADXIS FilmOps - Offline X-Ray Film Consumption, Wastage and Daily Duty Management",
+  "lang": "bn",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#ffffff",
+  "theme_color": "#17466b",
+  "categories": [
+    "business",
+    "productivity",
+    "medical"
+  ]
+}
