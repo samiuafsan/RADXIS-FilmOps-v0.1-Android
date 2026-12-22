@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "com.radxis.filmops",
+        "sha256_cert_fingerprints": ["14:DA:71:34:B2:E3:10:B8:8D:C0:93:D2:BC:20:41:CF:9E:A9:5A:FB:CC:78:72:97:A6:A6:42:4C:FF:F3:DE:07"]
+      }
+    }]
