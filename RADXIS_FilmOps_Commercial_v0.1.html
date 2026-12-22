@@ -1,0 +1,3341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>RADXIS FilmOps Commercial v0.1</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+:root{
+  --navy:#17466b;
+  --blue:#1769aa;
+  --pale:#f3f7fb;
+  --line:#d9e2ec;
+  --text:#263746;
+  --muted:#64748b;
+  --red:#c62828;
+  --green:#16834a;
+  --amber:#b45309;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  padding:18px;
+  background:#edf2f7;
+  color:var(--text);
+  font-family:Arial,sans-serif;
+}
+.container{
+  max-width:1120px;
+  margin:auto;
+  background:#fff;
+  padding:24px;
+  border-radius:14px;
+  box-shadow:0 5px 22px #142c4614;
+}
+.header{
+  text-align:center;
+  border-bottom:3px solid var(--navy);
+  margin-bottom:20px;
+  position:relative;
+  min-height:92px;
+  padding:8px 150px 16px;
+}
+.header h1{font-size:22px;color:var(--navy);margin:4px}
+.header .location{font-size:12px;color:var(--muted);margin:3px}
+.header h2{font-size:15px;margin:10px 0 4px}
+.header p{font-size:12px;color:var(--muted);margin:0}
+.section{margin:22px 0}
+.section-title{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  color:var(--navy);
+  font-size:17px;
+  font-weight:700;
+  margin:0 0 12px;
+}
+.step{
+  display:inline-grid;
+  place-items:center;
+  width:30px;
+  height:30px;
+  border-radius:7px;
+  background:#e6f0f8;
+  color:var(--navy);
+  font-size:18px;
+  font-weight:700;
+  line-height:1;
+}
+.panel{
+  background:var(--pale);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:16px;
+}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.field label{display:block;font-size:12px;font-weight:700;color:#435568;margin-bottom:5px}
+input,textarea{
+  width:100%;
+  padding:10px;
+  border:1px solid #cbd5e1;
+  border-radius:7px;
+  background:white;
+  color:var(--text);
+  font-size:14px;
+}
+select{
+  width:100%;
+  padding:10px;
+  border-radius:7px;
+  font-size:14px;
+  font-weight:600;
+  cursor:pointer;
+  color-scheme:light;
+  background-color:#ffffff;
+  color:#172334;
+  border:1px solid #9aaabd;
+}
+select option{background-color:#ffffff;color:#172334;padding:8px}
+input:focus,select:focus,textarea:focus{outline:2px solid #79b9e5;border-color:#398acb}
+
+/* Staff Select + Inline Compact B.T. ID Field */
+.staff-select-group{display:flex;gap:6px;align-items:center}
+.staff-select-group select{flex:1;min-width:0}
+.bt-id-input{
+  width:96px!important;
+  flex:0 0 96px;
+  padding:10px 7px!important;
+  text-align:center;
+  font-size:13px!important;
+  font-weight:700!important;
+  background:#fffbeb!important;
+  border:1.5px solid #d97706!important;
+  color:#92400e!important;
+  box-shadow:0 0 0 2px rgba(217,119,6,.12);
+}
+.bt-id-input::placeholder{font-weight:500;font-size:11.5px;color:#b45309;opacity:.85}
+.bt-id-input:focus{outline:2px solid #fcd34d!important;border-color:#b45309!important}
+body.dark .bt-id-input{
+  background:#2d2211!important;
+  border:1.5px solid #f59e0b!important;
+  color:#fde68a!important;
+}
+body.dark .bt-id-input::placeholder{color:#fcd34d}
+
+.stock-card{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:9px;
+  padding:13px;
+  text-align:center;
+  transition:border-color .2s, background-color .2s;
+}
+.stock-card.low-stock{
+  border:1.5px solid #d97706;
+  background:#fffbeb;
+}
+.stock-card.zero-stock{
+  border:1.5px solid #dc2626;
+  background:#fef2f2;
+}
+.stock-card h3{font-size:13px;color:var(--navy);margin:0 0 7px}
+.stock-card strong{display:block;font-size:32px;color:var(--green);margin:3px 0;line-height:1.2}
+.stock-card.low-stock strong{color:#b45309}
+.stock-card.zero-stock strong{color:#c62828}
+.stock-card small{color:var(--muted);font-size:11px;display:block}
+.stock-card .stock-badge{
+  display:inline-block;
+  margin-top:4px;
+  padding:2px 7px;
+  border-radius:10px;
+  font-size:10px;
+  font-weight:700;
+  background:#e6f6ed;
+  color:#166534;
+}
+.stock-card.low-stock .stock-badge{background:#fef3c7;color:#92400e}
+.stock-card.zero-stock .stock-badge{background:#fee2e2;color:#991b1b}
+.stock-card input{max-width:130px;text-align:center;margin-top:8px}
+.stock-actions{margin-top:12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.hint{font-size:12px;color:var(--muted);line-height:1.5;margin:8px 0 0}
+
+/* Uses Summary */
+.summary{
+  display:grid;
+  grid-template-columns:minmax(0,1.65fr) minmax(112px,0.65fr);
+  gap:10px;
+  margin:12px 0;
+  align-items:stretch;
+}
+.summary-card{
+  background:#fff5f5;
+  border:1px solid #e7caca;
+  border-radius:8px;
+  padding:8px 10px;
+  text-align:center;
+  min-width:0;
+}
+.summary-card span{display:block;font-size:11px;color:var(--muted);font-weight:700}
+.summary-card strong{display:block;font-size:24px;color:var(--navy);margin-top:5px}
+.summary-card:nth-child(1){background:#eef8ff;border-color:#9cc9e8;padding:15px 14px}
+.summary-card:nth-child(1)>span{color:#174f78;font-size:12px;letter-spacing:0.4px}
+.summary-card:nth-child(1)>strong{color:#174f78;font-size:32px;margin-top:6px}
+.summary-card:nth-child(2){background:#fff0f0;border-color:#e6b6b6;padding:8px}
+.summary-card:nth-child(2)>span{color:var(--red);font-size:9.5px}
+.summary-card:nth-child(2)>strong{color:#b83232;font-size:18px;margin-top:4px}
+
+.size-breakdown{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:5px;
+  margin-top:7px;
+  width:100%;
+}
+.size-breakdown span{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:2px;
+  min-width:0;
+  padding:5px 2px;
+  border:1px solid #c9dce8;
+  border-radius:6px;
+  background:#f8fbfd;
+}
+.size-breakdown em{font-size:9px;line-height:1.2;font-style:normal;font-weight:600;color:#496174;white-space:nowrap}
+.size-breakdown b{font-size:12px;line-height:1.2;color:#174f78;font-weight:700}
+.summary-card:nth-child(1) .size-breakdown span{background:#ffffff;border-color:#b8d9ef}
+.summary-card:nth-child(1) .size-breakdown em{color:#376783}
+.summary-card:nth-child(1) .size-breakdown b{color:#174f78;font-size:14px}
+.summary-card:nth-child(2) .size-breakdown{gap:3px;margin-top:5px}
+.summary-card:nth-child(2) .size-breakdown span{border-color:#e7c4c8;background:#fffafa;padding:3px 1px}
+.summary-card:nth-child(2) .size-breakdown em{color:#87505a;font-size:8px}
+.summary-card:nth-child(2) .size-breakdown b{color:#a33d4b;font-size:10.5px}
+
+.form-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.entry-quantity-table{margin-top:10px;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.entry-quantity-head,.entry-quantity-row{
+  display:grid;
+  grid-template-columns:0.62fr 1.88fr 0.52fr;
+  gap:10px;
+  align-items:center;
+  padding:6px 9px;
+}
+.entry-quantity-head{background:var(--navy);color:#fff;font-size:12px;font-weight:700;text-align:center}
+.entry-quantity-head span:nth-child(2){color:#d7f0ff}
+.entry-quantity-head span:nth-child(3){color:#ffd1d6}
+.wastage-text{color:var(--red)!important}
+#records td.waste-cell{color:var(--red);font-weight:700}
+.entry-quantity-row{border-top:1px solid var(--line);background:#fffafa}
+.entry-quantity-row:nth-child(odd){background:#fff5f5}
+.entry-quantity-row strong{color:var(--navy);font-size:13px}
+.entry-quantity-row input{text-align:center;min-width:0;border-radius:7px}
+.entry-quantity-row input:nth-of-type(1){
+  min-height:44px;
+  padding:10px 12px;
+  font-size:16px;
+  font-weight:800;
+  background:#e6f5ff;
+  border:1.5px solid #2b86c5;
+  color:#0d3f63;
+  box-shadow:0 0 0 2px rgba(43,134,197,.10);
+}
+.entry-quantity-row input:nth-of-type(2){
+  min-height:32px;
+  padding:5px 6px;
+  font-size:12px;
+  font-weight:700;
+  max-width:110px;
+  justify-self:center;
+  background:#ffecee;
+  border:1.5px solid #d45566;
+  color:#7e1d2b;
+  box-shadow:0 0 0 2px rgba(212,85,102,.10);
+}
+
+.wide{grid-column:1/-1}
+.waste-label{color:var(--red)!important}
+textarea{min-height:58px;resize:vertical}
+button{
+  border:0;
+  border-radius:7px;
+  padding:10px 15px;
+  font-weight:700;
+  font-size:13px;
+  cursor:pointer;
+  margin:4px 4px 0 0;
+  transition:opacity .15s, transform .05s;
+}
+button:hover{opacity:.93}
+button:active{transform:translateY(1px)}
+button:focus{outline:2px solid #93c5fd;outline-offset:2px}
+.primary{background:var(--blue);color:#fff}
+.green{background:var(--green);color:#fff}
+.soft{background:#e7eef5;color:var(--navy)}
+.amber{background:#d97706;color:#fff}
+.danger{background:#c94747;color:#fff}
+.purple{background:#5c55a5;color:#fff}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px}
+table{width:100%;border-collapse:collapse;min-width:800px;font-size:12px}
+.reason-cell{min-width:150px;max-width:240px;white-space:normal;overflow-wrap:anywhere}
+th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:9px 7px;text-align:center;vertical-align:middle}
+th:last-child,td:last-child{border-right:none}
+tbody tr:nth-child(even){background:#f8fafc}
+tbody tr.group-even{background:#f8fafc}
+tbody tr.group-odd{background:#ffffff}
+thead th{background:var(--navy);color:#fff}
+tfoot td{background:#eaf1f8;font-weight:700}
+.small-table{min-width:480px;width:100%}
+.delete-btn{padding:5px 8px;font-size:11px;background:#c94747;color:#fff;margin:0}
+.actions{
+  display:flex;
+  justify-content:center;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-top:22px;
+  padding-top:15px;
+  border-top:1px solid var(--line);
+}
+.health-bar{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top:12px;
+  padding:8px 12px;
+  border-radius:8px;
+  background:#f8fafc;
+  border:1px solid var(--line);
+  font-size:11.5px;
+  color:var(--muted);
+}
+.health-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  padding:3px 9px;
+  border-radius:999px;
+  font-size:11px;
+  font-weight:700;
+  background:#e6f6ed;
+  color:#166534;
+}
+.health-pill.warn{background:#fef3c7;color:#92400e}
+.health-pill.err{background:#fee2e2;color:#991b1b}
+.backup-reminder[hidden]{display:none}
+.backup-reminder{display:inline-flex;align-items:center;padding:3px 8px;border:1px solid #e7b86b;border-radius:999px;background:#fff7e6;color:#8a4b08;font-size:10px;font-weight:800;letter-spacing:.2px}
+body.dark .backup-reminder{background:#352817;border-color:#93621d;color:#ffd68a}
+
+/* Auto-Dismiss Toast Notification */
+.toast-banner{
+  position:fixed;
+  bottom:22px;
+  right:22px;
+  background:#16834a;
+  color:#ffffff;
+  padding:12px 18px;
+  border-radius:9px;
+  font-size:13px;
+  font-weight:700;
+  box-shadow:0 8px 24px rgba(0,0,0,0.28);
+  z-index:9999;
+  opacity:0;
+  transform:translateY(16px);
+  pointer-events:none;
+  transition:opacity 0.25s ease, transform 0.25s ease;
+  max-width:340px;
+  line-height:1.4;
+}
+.toast-banner.show{
+  opacity:1;
+  transform:translateY(0);
+}
+.toast-banner.error{background:#c62828}
+.toast-banner.warn{background:#b45309}
+
+/* Audit Log Drawer */
+.audit-box{
+  margin-top:12px;
+  padding:12px;
+  border-radius:8px;
+  border:1px solid var(--line);
+  background:var(--pale);
+  display:none;
+}
+.audit-box.open{display:block}
+.audit-box h4{margin:0 0 8px;font-size:12px;color:var(--navy)}
+.audit-list{
+  max-height:170px;
+  overflow-y:auto;
+  font-size:11px;
+  line-height:1.55;
+  color:var(--text);
+  margin:0;
+  padding-left:18px;
+}
+.audit-list li{margin-bottom:3px}
+
+.credit{
+  text-align:right;
+  margin:22px 0 0 auto;
+  padding:10px 14px;
+  border:1px solid #e5eaf0;
+  border-right:4px solid #17466b;
+  border-radius:6px;
+  background:#fafbfd;
+  width:max-content;
+  max-width:100%;
+  font-size:11px;
+  line-height:1.45;
+  color:#64748b;
+  opacity:.62;
+}
+.credit .role-label{
+  display:block;
+  font-size:9.5px;
+  text-transform:uppercase;
+  letter-spacing:.7px;
+  color:#8996a3;
+  margin-bottom:2px;
+}
+.credit .name{
+  display:block;
+  font-size:15px;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:.4px;
+  color:#17466b;
+  margin-bottom:2px;
+}
+.credit .title{
+  display:block;
+  font-size:12px;
+  font-weight:700;
+  color:#17466b;
+  margin-bottom:2px;
+}
+.credit .degree,
+.credit .dept{
+  display:block;
+  font-size:10.5px;
+  font-weight:400;
+  color:#64748b;
+  margin-top:1px;
+}
+@media(max-width:720px){
+  .credit{
+    padding:9px 12px;
+    width:100%;
+  }
+  .credit .name{font-size:14px}
+  .credit .title{font-size:11.5px}
+}
+.empty{color:var(--muted);padding:18px!important}
+
+/* Brand watermark & theme toggle */
+.brand-watermark{
+  position:absolute;
+  left:0;
+  top:2px;
+  width:188px;
+  height:auto;
+  opacity:.40;
+  filter:saturate(1.12);
+  pointer-events:none;
+  user-select:none;
+}
+.theme-toggle{
+  position:absolute;
+  right:0;
+  top:0;
+  border:1px solid var(--line);
+  background:var(--pale);
+  color:var(--text);
+  border-radius:20px;
+  padding:5px 8px;
+  font-size:10px;
+  line-height:1;
+  margin:0;
+  min-width:54px;
+}
+
+/* Compact badges: TODAY and DAILY INPUT both identically sized */
+.field label.auto-label::after,
+.field label.system-label::after{
+  content:"TODAY";
+  display:inline-block;
+  margin-left:6px;
+  padding:2px 6px;
+  border-radius:4px;
+  background:#e2e8f0;
+  color:#475569;
+  font-size:8px;
+  font-weight:800;
+  letter-spacing:.25px;
+  vertical-align:middle;
+  line-height:1.1;
+}
+.field label.daily-label::after{
+  content:"DAILY INPUT";
+  display:inline-block;
+  margin-left:6px;
+  padding:2px 6px;
+  border-radius:4px;
+  background:#1769aa;
+  color:#ffffff;
+  font-size:8px;
+  font-weight:800;
+  letter-spacing:.25px;
+  vertical-align:middle;
+  line-height:1.1;
+}
+#month,#year,#dutyDate,#entryDate{
+  background:#e9eef4;
+  border:1px dashed #94a3b8;
+  color:#475569;
+}
+#periodLabel.system-value{
+  background:#e4eaf1;
+  border:1px dashed #94a3b8;
+  color:#475569;
+  font-weight:700;
+  cursor:default;
+}
+#dutyName,#dutyShift,#staff,#reason{
+  background:#ffffff;
+  border:1.5px solid #2b7bba;
+  color:#0f2d4a;
+  font-weight:600;
+  box-shadow:0 0 0 2px rgba(23,105,170,.08);
+}
+#dutyName:focus,#dutyShift:focus,#staff:focus,#reason:focus{
+  outline:2px solid #7cc2f2;
+  border-color:#1769aa;
+  box-shadow:0 0 0 3px rgba(23,105,170,.18);
+}
+
+/* Compact Monthly Duty Summary */
+#monthlyDutySection{margin:8px 0 12px}
+#monthlyDutySection .section-title{font-size:12px;margin:0 0 6px;letter-spacing:.2px}
+#monthlyDutySection .table-wrap{
+  height:124px;
+  max-height:124px;
+  overflow-y:auto;
+  overflow-x:auto;
+  border:1.5px solid #94a3b8;
+  border-radius:7px;
+  scrollbar-width:thin;
+  overscroll-behavior:contain;
+  scroll-behavior:smooth;
+}
+#monthlyDutySection table{
+  width:100%;
+  min-width:0;
+  table-layout:fixed;
+  font-size:10px;
+  border-collapse:separate;
+  border-spacing:0;
+}
+#monthlyDutySection th{position:sticky;top:0;z-index:2;padding:5px 4px;font-size:10px;line-height:1.2}
+#monthlyDutySection td{padding:4px 5px;line-height:1.2;font-size:10px}
+#monthlyDutySection th:nth-child(1),#monthlyDutySection td:nth-child(1){width:8%}
+#monthlyDutySection th:nth-child(2),#monthlyDutySection td:nth-child(2){width:20%}
+#monthlyDutySection th:nth-child(3),#monthlyDutySection td:nth-child(3){width:42%;overflow-wrap:anywhere}
+#monthlyDutySection th:nth-child(4),#monthlyDutySection td:nth-child(4){width:17%}
+#monthlyDutySection th:nth-child(5),#monthlyDutySection td:nth-child(5){width:13%}
+
+/* Compact Monthly Film Register: one row per date, film sizes grouped in the header */
+#printStockSection{display:none}
+#monthlyFilmRegisterSection{margin:8px 0 12px}
+#monthlyFilmRegisterSection .section-title{font-size:12px;margin:0 0 6px;letter-spacing:.2px}
+#monthlyFilmRegisterSection .hint{font-size:10px;margin:-2px 0 7px}
+#monthlyFilmRegisterSection .table-wrap{
+  max-height:260px;
+  overflow:auto;
+  border-color:var(--line);
+  overscroll-behavior:contain;
+}
+#monthlyFilmRegisterSection table{width:100%;min-width:980px;table-layout:fixed;font-size:10px;border-collapse:separate;border-spacing:0}
+#monthlyFilmRegisterSection th{position:sticky;top:0;z-index:4;padding:5px 3px;font-size:9px;line-height:1.2;white-space:nowrap}
+#monthlyFilmRegisterSection thead tr:nth-child(2) th{top:25px;z-index:4;font-size:8px;padding:4px 2px}
+#monthlyFilmRegisterSection td{padding:5px 4px;font-size:9px;line-height:1.25}
+#monthlyFilmRegisterSection th:nth-child(1),#monthlyFilmRegisterSection td:nth-child(1){width:4%}
+#monthlyFilmRegisterSection th:nth-child(2),#monthlyFilmRegisterSection td:nth-child(2){width:8%}
+#monthlyFilmRegisterSection th:nth-child(3),#monthlyFilmRegisterSection td:nth-child(3),
+#monthlyFilmRegisterSection th:nth-child(5),#monthlyFilmRegisterSection td:nth-child(5),
+#monthlyFilmRegisterSection th:nth-child(7),#monthlyFilmRegisterSection td:nth-child(7){width:10.5%}
+#monthlyFilmRegisterSection th:nth-child(4),#monthlyFilmRegisterSection td:nth-child(4),
+#monthlyFilmRegisterSection th:nth-child(6),#monthlyFilmRegisterSection td:nth-child(6),
+#monthlyFilmRegisterSection th:nth-child(8),#monthlyFilmRegisterSection td:nth-child(8){width:5.5%}
+#monthlyFilmRegisterSection th:nth-child(9),#monthlyFilmRegisterSection td:nth-child(9){width:35%}
+#monthlyFilmRegisterSection th:nth-child(10),#monthlyFilmRegisterSection td:nth-child(10){width:5%}
+#monthlyFilmRegisterSection td.used-cell{background:#eef8ff;color:#174f78;font-weight:800;font-size:12px;padding:8px 4px}
+#monthlyFilmRegisterSection td.waste-cell{background:#fff2f2;color:#b83232;font-weight:700;font-size:8px;padding:3px 2px}
+#monthlyFilmRegisterSection td.reason-cell{text-align:left;white-space:normal;overflow-wrap:anywhere}
+#monthlyFilmRegisterSection tfoot td{position:sticky;bottom:0;z-index:2;font-weight:800}
+
+/* Dark Mode */
+body.dark{
+  --navy:#9bc9f1;
+  --blue:#398acb;
+  --pale:#172638;
+  --line:#30445a;
+  --text:#e5edf6;
+  --muted:#a6b6c8;
+  --red:#ff8585;
+  --green:#63d69a;
+  background:#0b1420;
+  color:var(--text);
+}
+body.dark .container{background:#111e2d;box-shadow:0 5px 24px #0008}
+body.dark .panel,body.dark .health-bar,body.dark .audit-box{background:#172638;border-color:var(--line)}
+body.dark .stock-card,body.dark .entry-quantity-row{background:#142233;border-color:var(--line)}
+body.dark .stock-card.low-stock{background:#2b2111;border-color:#d97706}
+body.dark .stock-card.zero-stock{background:#30181d;border-color:#dc2626}
+body.dark .entry-quantity-row:nth-child(odd),body.dark tbody tr:nth-child(even),body.dark tbody tr.group-even{background:#192a3d}
+body.dark tbody tr.group-odd{background:#142233}
+body.dark input,body.dark textarea{background:#0d1927;color:#e5edf6;border-color:#40566d}
+body.dark select{color-scheme:dark;background-color:#0d1927;color:#f3f7fc;border-color:#66839c}
+body.dark select option{background-color:#172638;color:#f3f7fc}
+body.dark .soft{background:#263b52;color:#dcecff}
+body.dark .credit{opacity:.48;background:#172638;border-color:#34465a;color:#8c9bad}
+body.dark .credit .role-label,
+body.dark .credit .degree,
+body.dark .credit .dept{color:#94a3b8}
+body.dark .credit .name,
+body.dark .credit .title{color:#c5e3ff}
+body.dark .step{background:#203b55;color:#c5e3ff}
+body.dark .stock-card h3,body.dark .entry-quantity-row strong{color:#c5e3ff}
+body.dark .field label.auto-label::after,body.dark .field label.system-label::after{background:#263647;color:#a3b8cc}
+body.dark .field label.daily-label::after{background:#3898e8;color:#081522}
+body.dark #month,body.dark #year,body.dark #dutyDate,body.dark #entryDate{background:#1c2b3a;border:1px dashed #5c738a;color:#a9bdd0}
+body.dark #periodLabel.system-value{background:#192736;border:1px dashed #5c738a;color:#a9bdd0}
+body.dark #dutyName,body.dark #dutyShift,body.dark #staff,body.dark #reason{background:#132a42;border:1.5px solid #4e95d1;color:#f0f8ff}
+body.dark .entry-quantity-row input:nth-of-type(1){background:#12334a;border:1.5px solid #4ba3dc;color:#dcf2ff}
+body.dark .entry-quantity-row input:nth-of-type(2){background:#3d222c;border:1.5px solid #cf6b7c;color:#ffe6ea}
+body.dark .summary-card:nth-child(1){background:#152c3e;border-color:#426d89}
+body.dark .summary-card:nth-child(1)>span{color:#9ed8ed}
+body.dark .summary-card:nth-child(1)>strong{color:#c8eaff}
+body.dark .summary-card:nth-child(1) .size-breakdown span{background:#102231;border-color:#47718e}
+body.dark .summary-card:nth-child(1) .size-breakdown em{color:#9ed8ed}
+body.dark .summary-card:nth-child(1) .size-breakdown b{color:#c8eaff}
+body.dark .summary-card:nth-child(2){background:#30252b;border-color:#63434d}
+body.dark .summary-card:nth-child(2)>strong{color:#ff9aa8}
+
+body.dark .summary-card:nth-child(2) .size-breakdown span{background:#352630;border-color:#805763}
+body.dark .summary-card:nth-child(2) .size-breakdown em{color:#f0c4cc}
+body.dark .summary-card:nth-child(2) .size-breakdown b{color:#ffc0ca}
+body.dark table,body.dark .table-wrap,body.dark #monthlyDutySection .table-wrap,body.dark #monthlyFilmRegisterSection .table-wrap{border-color:#536b82}
+body.dark th,body.dark td{border-bottom:1px solid #536b82;border-right:1px solid #536b82;color:#edf4fb}
+body.dark th:last-child,body.dark td:last-child{border-right:none}
+body.dark thead th,body.dark #monthlyDutySection th,body.dark #monthlyFilmRegisterSection th{background:#244b68;color:#ffffff;border-color:#66839c}
+body.dark tfoot td,body.dark #monthlyFilmRegisterSection tfoot td{background:#29445d;color:#ffffff;border-color:#66839c}
+
+/* Mobile Responsive */
+@media(max-width:720px){
+  body{padding:7px}
+  .container{padding:13px}
+  .header{padding:64px 4px 14px}
+  .brand-watermark{width:145px;top:0;opacity:.42}
+  .theme-toggle{top:0}
+  .header h1{font-size:18px}
+  .section-title{font-size:15px}
+  .grid,.form-grid{grid-template-columns:1fr}
+  .wide{grid-column:auto}
+  .entry-quantity-head,.entry-quantity-row{grid-template-columns:0.58fr 1.9fr 0.5fr;gap:6px;padding:6px 5px}
+  .entry-quantity-head{font-size:10px}
+  .entry-quantity-row strong{font-size:12px}
+  .entry-quantity-row input:nth-of-type(1){min-height:40px;padding:8px;font-size:15px}
+  .entry-quantity-row input:nth-of-type(2){min-height:28px;padding:4px;font-size:11px;max-width:84px}
+  .summary{grid-template-columns:minmax(0,1.55fr) minmax(78px,0.78fr);gap:6px;margin:9px 0}
+  .summary-card:nth-child(1){padding:9px 4px}
+  .summary-card:nth-child(1)>span{font-size:9px}
+  .summary-card:nth-child(1)>strong{font-size:24px}
+  .summary-card:nth-child(2){padding:7px 3px}
+  .summary-card:nth-child(2)>span{font-size:8px}
+  .summary-card:nth-child(2)>strong{font-size:15px}
+  .size-breakdown{gap:3px;margin-top:6px}
+  .size-breakdown span{padding:4px 1px}
+  .size-breakdown em{font-size:8px}
+  .size-breakdown b{font-size:11px}
+  #monthlyDutySection{margin:6px 0 9px}
+  #monthlyDutySection .table-wrap{max-height:175px}
+  #monthlyDutySection table,#monthlyDutySection th,#monthlyDutySection td{font-size:9px}
+  #monthlyDutySection th{padding:4px 2px}
+  #monthlyDutySection td{padding:3px}
+  #monthlyFilmRegisterSection{margin:6px 0 9px}
+  #monthlyFilmRegisterSection .table-wrap{max-height:190px}
+  #monthlyFilmRegisterSection th{font-size:8px;padding:4px 3px}
+  #monthlyFilmRegisterSection td{font-size:8px;padding:3px}
+  .toast-banner{bottom:12px;right:12px;left:12px;max-width:none;text-align:center}
+}
+
+/* PDF / Print: Monthly Duty Summary, Uses Summary, stock snapshot, and Monthly Film Register */
+@media print{
+  @page{size:A4 landscape;margin:7mm}
+  body{padding:0;background:#fff!important;font-size:9.2px;color:#172334!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .container{max-width:none;padding:0;margin:0;box-shadow:none;border-radius:0;background:#fff!important}
+  body>*:not(.container){display:none!important}
+  .container>*:not(.header):not(#monthlyDutySection):not(#usesSummarySection):not(#printStockSection):not(#monthlyFilmRegisterSection):not(.credit){display:none!important}
+  .no-print,#stockSection,#dailyEntrySection,.panel.form-panel,.stock-actions,.actions,.delete-col,.theme-toggle,.step,.health-bar,.audit-box,.toast-banner{display:none!important}
+  .brand-watermark{display:block!important;width:130px;opacity:.14}
+  .header{padding:2px 0 7px;min-height:0;margin-bottom:7px;border-bottom:2px solid #17466b}
+  .header h1{font-size:15px;margin:2px 0}
+  .header .location{font-size:10px;margin:1px 0}
+  .header h2{font-size:11.5px;margin:4px 0 2px}
+  .header p{font-size:10px}
+  #printPeriod{font-weight:700;color:#17466b!important;margin-top:2px}
+
+  .section{margin:7px 0;page-break-inside:auto;break-inside:auto}
+  .section-title{font-size:10.5px;font-weight:700;color:#17466b!important;margin:0 0 4px;padding-bottom:2px;border-bottom:1px solid #cbd5e1;letter-spacing:.3px}
+
+  #monthlyDutySection{display:block!important}
+  #monthlyDutySection .table-wrap{height:auto!important;max-height:none!important;overflow:visible!important;border:1px solid #94a3b8!important;border-radius:4px}
+  #monthlyDutySection table{width:100%!important;min-width:0!important;table-layout:fixed!important;border-collapse:collapse!important;border-spacing:0!important;font-size:9.1px}
+  #monthlyDutySection th{position:static!important;background:#17466b!important;color:#fff!important;font-size:9.1px;padding:4.5px 3.8px;border:1px solid #94a3b8!important}
+  #monthlyDutySection td{font-size:9.1px;padding:4.2px 4.8px;border:1px solid #cbd5e1!important;color:#172334!important}
+  #monthlyDutySection th:nth-child(5),#monthlyDutySection td:nth-child(5){display:none!important}
+  #monthlyDutySection th:nth-child(1),#monthlyDutySection td:nth-child(1){width:7%!important}
+  #monthlyDutySection th:nth-child(2),#monthlyDutySection td:nth-child(2){width:12%!important}
+  #monthlyDutySection th:nth-child(3),#monthlyDutySection td:nth-child(3){width:55%!important}
+  #monthlyDutySection th:nth-child(4),#monthlyDutySection td:nth-child(4){width:26%!important}
+  #monthlyDutySection .empty{padding:6px!important}
+
+  #usesSummarySection{display:block!important;page-break-inside:avoid;break-inside:avoid}
+  .summary{display:grid!important;grid-template-columns:1.65fr 0.65fr!important;margin:5px 0;gap:7px}
+  .summary-card{padding:7px 9px!important;border-radius:5px!important;box-shadow:none!important}
+  .summary-card span{font-size:9.1px!important}
+  .summary-card strong{font-size:19px!important;margin-top:3px!important}
+  .size-breakdown{gap:4px!important;margin-top:4px!important}
+  .size-breakdown span{padding:2.5px 3px!important;border-radius:4px!important}
+  .size-breakdown em{font-size:8px!important}
+  .size-breakdown b{font-size:10px!important}
+
+  #printStockSection{display:block!important;margin:5px 0 7px!important;page-break-inside:avoid;break-inside:avoid}
+  #printStockSection .section-title{margin-bottom:3px}
+  .print-stock-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+  .print-stock-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 9px;border:1px solid #cbd5e1;border-radius:4px;background:#f8fbfd!important;color:#172334!important;font-size:8.9px}
+  .print-stock-item strong{font-size:13px;color:#16834a!important}
+  #monthlyFilmRegisterSection{display:block!important}
+  #monthlyFilmRegisterSection .table-wrap{max-height:none!important;overflow:visible!important;border:1px solid #94a3b8!important;border-radius:4px}
+  #monthlyFilmRegisterSection table{min-width:0!important;width:100%!important;table-layout:fixed!important;border-collapse:collapse!important;border-spacing:0!important;font-size:9px}
+  #monthlyFilmRegisterSection col:nth-child(1){width:4%!important}
+  #monthlyFilmRegisterSection col:nth-child(2){width:8%!important}
+  #monthlyFilmRegisterSection col:nth-child(3),#monthlyFilmRegisterSection col:nth-child(5),#monthlyFilmRegisterSection col:nth-child(7){width:12.7%!important}
+  #monthlyFilmRegisterSection col:nth-child(4),#monthlyFilmRegisterSection col:nth-child(6),#monthlyFilmRegisterSection col:nth-child(8){width:6%!important}
+  #monthlyFilmRegisterSection col:nth-child(9){width:31.9%!important}
+  #monthlyFilmRegisterSection col:nth-child(10){display:none!important}
+  #monthlyFilmRegisterSection thead{display:table-header-group!important}
+  #monthlyFilmRegisterSection tfoot{display:table-row-group!important}
+  #monthlyFilmRegisterSection tfoot tr{page-break-inside:avoid!important;break-inside:avoid!important}
+  #monthlyFilmRegisterSection tr{page-break-inside:avoid!important;break-inside:avoid!important}
+  #monthlyFilmRegisterSection th{position:static!important;background:#17466b!important;color:#fff!important;font-size:9px;padding:3.8px 2.8px;border:1px solid #94a3b8!important;white-space:normal}
+  #monthlyFilmRegisterSection thead tr:nth-child(2) th{font-size:8.3px;padding:2.8px 1.7px}
+  #monthlyFilmRegisterSection td{font-size:9px;padding:3.4px 2.8px;border:1px solid #cbd5e1!important;color:#172334!important}
+  #monthlyFilmRegisterSection td.used-cell{background:#eef8ff!important;color:#174f78!important;font-size:11px;font-weight:800;padding:5px 3.2px!important}
+  #monthlyFilmRegisterSection td.waste-cell{background:#fff2f2!important;color:#c62828!important;font-size:8px;font-weight:700;padding:2.7px 1.5px!important}
+  #monthlyFilmRegisterSection td.reason-cell{text-align:left!important;overflow-wrap:anywhere}
+  #monthlyFilmRegisterSection td.delete-col,#monthlyFilmRegisterSection th.delete-col{display:none!important}
+  #printStockSection .print-stock-note{font-size:7.8px;color:#64748b;margin:0 0 3px!important}
+  #monthlyFilmRegisterSection tfoot td{position:static!important;background:#eaf1f8!important;color:#172334!important;font-size:9px!important;font-weight:700!important;border:1px solid #94a3b8!important}
+
+  .credit{margin-top:10px;font-size:7.7px;padding:4px 8px;opacity:.7;border:1px solid #cbd5e1;background:#fff!important}
+}
+
+/* License Lock Screen & Dynamic Setup Modal */
+#licenseOverlay {
+  position: fixed; inset: 0; background: #0f2537; z-index: 99999;
+  display: flex; align-items: center; justify-content: center; padding: 16px;
+}
+.license-box {
+  background: #fff; color: #172334; max-width: 440px; width: 100%;
+  padding: 26px; border-radius: 12px; box-shadow: 0 12px 32px rgba(0,0,0,0.35);
+}
+.license-box h2 { margin: 0 0 6px; color: #17466b; font-size: 20px; text-align: center; }
+.license-box p { font-size: 12px; color: #64748b; text-align: center; margin: 0 0 18px; }
+.license-box .field { margin-bottom: 12px; }
+.license-box button { width: 100%; padding: 12px; font-size: 14px; margin-top: 8px; }
+.license-err { color: #c62828; font-size: 12px; font-weight: 700; margin-top: 8px; text-align: center; }
+
+/* Settings Modal */
+#settingsModal {
+  position: fixed; inset: 0; background: rgba(15, 37, 55, 0.72); z-index: 9999;
+  display: none; align-items: center; justify-content: center; padding: 16px;
+}
+#settingsModal.open { display: flex; }
+.settings-card {
+  background: #fff; color: #263746; max-width: 480px; width: 100%;
+  padding: 22px; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  max-height: 90vh; overflow-y: auto;
+}
+body.dark .settings-card { background: #172638; color: #e5edf6; }
+.settings-card h3 { margin: 0 0 12px; color: var(--navy); }
+.settings-card .field { margin-bottom: 12px; }
+.settings-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 14px; }
+
+</style>
+</head>
+<body>
+<!-- License Activation Overlay -->
+<div id="licenseOverlay" style="display:none;">
+  <div class="license-box">
+    <h2>🔒 RADXIS FilmOps Activation</h2>
+    <p>Enter your Organization Name and License Key to unlock this software.</p>
+    <div class="field">
+      <label for="licOrgName">Organization Name (Exact Match)</label>
+      <input type="text" id="licOrgName" placeholder="e.g. City Diagnostic Center">
+    </div>
+    <div class="field">
+      <label for="licKeyInput">License Key</label>
+      <input type="text" id="licKeyInput" placeholder="RADX-YYYYMMDD-XXXXXXXX">
+    </div>
+    <button class="primary" type="button" onclick="activateLicense()">Activate Software</button>
+    <div id="licError" class="license-err"></div>
+  </div>
+</div>
+
+<!-- Dynamic Setup / Settings Modal -->
+<div id="settingsModal">
+  <div class="settings-card">
+    <h3>⚙️ Organization &amp; Staff Setup</h3>
+    <div class="field">
+      <label for="setOrgLocation">Branch / Location</label>
+      <input type="text" id="setOrgLocation" placeholder="e.g. Dhanmondi, Dhaka">
+    </div>
+    <div class="field">
+      <label for="setOrgDept">Department Title</label>
+      <input type="text" id="setOrgDept" placeholder="e.g. RADIOLOGY & IMAGING (X-RAY)">
+    </div>
+    <div class="field">
+      <label for="setStaffList">Staff List (One name per line)</label>
+      <textarea id="setStaffList" style="min-height:110px" placeholder="Dr. Rahim (101)&#10;Mr. Karim (102)&#10;B.T."></textarea>
+    </div>
+    <div class="settings-actions">
+      <button class="soft" type="button" onclick="closeSettingsModal()">Cancel</button>
+      <button class="primary" type="button" onclick="saveDynamicSettings()">Save Settings</button>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+ <header class="header">
+  <img class="brand-watermark" alt="RADXIS FilmOps logo" src="data:image/webp;base64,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">
+  <button class="theme-toggle no-print" id="themeToggle" type="button" onclick="toggleTheme()" aria-label="Switch color theme">☾ Dark</button>
+  <h1>PRAAVA HEALTH BANGLADESH LTD.</h1>
+  <div class="location">MIRPUR-11</div>
+  <h2>RADIOLOGY &amp; IMAGING (X-RAY)</h2>
+  <p>MONTHLY X-RAY FILM CONSUMPTION &amp; WASTAGE REGISTER</p>
+  <p id="printPeriod"></p>
+ </header>
+
+ <section class="section no-print">
+  <div class="section-title">Select Month</div>
+  <div class="grid panel">
+   <div class="field"><label for="month" class="auto-label">Month</label><select id="month"></select></div>
+   <div class="field"><label for="year" class="auto-label">Year</label><select id="year"></select></div>
+   <div class="field"><label for="periodLabel" class="system-label">Selected Register</label><input id="periodLabel" class="system-value" readonly aria-label="Automatically selected register period"></div>
+  </div>
+ </section>
+
+ <section class="section no-print">
+  <div class="section-title"><span class="step" aria-hidden="true">🧑‍⚕️</span> Daily Duty (Optional)</div>
+  <div class="panel form-panel">
+   <div class="form-grid">
+    <div class="field"><label for="dutyDate" class="auto-label">Duty Date</label><input type="date" id="dutyDate"></div>
+    <div class="field">
+     <label for="dutyName" class="daily-label">Name</label>
+     <div class="staff-select-group">
+      <select id="dutyName" onchange="toggleBtField('dutyName','dutyBtId')"><option value="">Select Name</option></select>
+      <input type="text" id="dutyBtId" class="bt-id-input" placeholder="B.T. ID" maxlength="15" style="display:none" aria-label="B.T. Staff ID for Duty">
+     </div>
+    </div>
+    <div class="field"><label for="dutyShift" class="daily-label">Shift</label><select id="dutyShift"><option value="Morning">Morning</option><option value="Evening">Evening</option></select></div>
+   </div>
+   <button class="primary" type="button" onclick="saveDuty()">Add Duty</button>
+   <button class="soft" type="button" onclick="clearDutyForm()">Clear</button>
+   <p class="hint">প্রতিদিন সর্বোচ্চ দুইজনের নাম যোগ করা যাবে। B.T. সিলেক্ট করলে পাশের ঘরে আইডি (ID) লিখুন। Shift-সহ সব রেকর্ড নিচের MONTHLY DUTY SUMMARY-তে দেখা যাবে।</p>
+  </div>
+ </section>
+
+ <section class="section" id="monthlyDutySection">
+  <div class="section-title">MONTHLY DUTY SUMMARY</div>
+  <div class="table-wrap">
+   <table class="small-table">
+    <thead><tr><th>SL</th><th>Date</th><th>Medical Technologist</th><th>Shift</th><th class="delete-col">Action</th></tr></thead>
+    <tbody id="monthlyDutySummary"></tbody>
+   </table>
+  </div>
+ </section>
+
+ <section class="section no-print" id="stockSection">
+  <div class="section-title"><span class="step" aria-hidden="true">▣</span> Current Stock in Printer - LIVE</div>
+  <div class="grid" id="stockCards"></div>
+  <div class="stock-actions no-print">
+   <button class="primary" type="button" onclick="saveStock()">Save Current Stock</button>
+   <span class="hint">প্রথমবার প্রতিটি সাইজের প্রিন্টারে বাস্তবে যত ফিল্ম আছে, সেই সংখ্যা লিখে Save করুন। পরে নতুন ফিল্ম লোড করলে বর্তমান মোট সংখ্যা আপডেট করুন।</span>
+  </div>
+ </section>
+
+ <section class="section no-print" id="dailyEntrySection">
+  <div class="section-title"><span class="step" aria-hidden="true">＋</span> Daily Film Entry</div>
+  <div class="panel form-panel no-print">
+   <div class="form-grid">
+    <div class="field"><label for="entryDate" class="auto-label">Date</label><input type="date" id="entryDate"></div>
+   </div>
+   <div class="entry-quantity-table">
+    <div class="entry-quantity-head"><span>Film Size</span><span>Used Film (Pcs)</span><span class="wastage-text">Wastage (Pcs)</span></div>
+    <div class="entry-quantity-row"><strong>8 × 10</strong><input type="number" id="good810" min="0" step="1" value="0" aria-label="8 by 10 used films"><input type="number" id="waste810" min="0" step="1" value="0" aria-label="8 by 10 wasted films"></div>
+    <div class="entry-quantity-row"><strong>10 × 14</strong><input type="number" id="good1014" min="0" step="1" value="0" aria-label="10 by 14 used films"><input type="number" id="waste1014" min="0" step="1" value="0" aria-label="10 by 14 wasted films"></div>
+    <div class="entry-quantity-row"><strong>14 × 17</strong><input type="number" id="good1417" min="0" step="1" value="0" aria-label="14 by 17 used films"><input type="number" id="waste1417" min="0" step="1" value="0" aria-label="14 by 17 wasted films"></div>
+   </div>
+   <div class="field wide" style="margin-top:12px"><label class="waste-label" for="reason">Wastage Reason (Required only if wastage is entered)</label><textarea id="reason" placeholder="Write reason only when film is wasted..."></textarea></div>
+   <button class="primary" type="button" onclick="addEntry()">Save Daily Entry</button>
+   <button class="soft" type="button" onclick="clearForm()">Clear Form</button>
+   <p class="hint">একবারে তিনটি সাইজের Used Film ও Wastage লিখে একবার Save করুন। একই দিনে একাধিক এন্ট্রি প্রয়োজন হলে আলাদা করে Save করুন।</p>
+  </div>
+ </section>
+
+ <section class="section" id="usesSummarySection">
+  <div class="section-title"><span class="step" aria-hidden="true">∑</span> USES SUMMARY</div>
+  <div class="summary">
+   <div class="summary-card">
+    <span>FILMS USED (PCS)</span>
+    <strong id="totalUsed">0</strong>
+    <div class="size-breakdown" id="usedBreakdown">
+     <span><em>8 × 10</em><b>0</b></span>
+     <span><em>10 × 14</em><b>0</b></span>
+     <span><em>14 × 17</em><b>0</b></span>
+    </div>
+   </div>
+   <div class="summary-card">
+    <span>WASTAGE (PCS)</span>
+    <strong id="totalWaste">0</strong>
+    <div class="size-breakdown" id="wasteBreakdown">
+     <span><em>8 × 10</em><b>0</b></span>
+     <span><em>10 × 14</em><b>0</b></span>
+     <span><em>14 × 17</em><b>0</b></span>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <section class="section" id="printStockSection" aria-label="Month-end closing stock">
+   <div class="section-title">MONTH-END CLOSING STOCK</div>
+   <p id="printStockAsOf" class="print-stock-note">Current printer balance at report time</p>
+   <div class="print-stock-grid">
+    <div class="print-stock-item"><span>8 × 10 FILM</span><strong id="printStock810">0</strong></div>
+    <div class="print-stock-item"><span>10 × 14 FILM</span><strong id="printStock1014">0</strong></div>
+    <div class="print-stock-item"><span>14 × 17 FILM</span><strong id="printStock1417">0</strong></div>
+   </div>
+ </section>
+
+ <section class="section" id="monthlyFilmRegisterSection">
+  <div class="section-title"><span class="step" aria-hidden="true">▤</span> MONTHLY FILM REGISTER</div>
+  <p class="hint no-print" style="margin:-4px 0 10px">Date অনুযায়ী প্রতিটি Film Size-এর Used ও Wastage আলাদাভাবে দেখানো হয়েছে।</p>
+  <div class="table-wrap">
+   <table class="monthly-register-table">
+    <colgroup>
+     <col style="width:4%"><col style="width:8%">
+     <col style="width:10.5%"><col style="width:5.5%">
+     <col style="width:10.5%"><col style="width:5.5%">
+     <col style="width:10.5%"><col style="width:5.5%">
+     <col style="width:35%"><col style="width:5%">
+    </colgroup>
+    <thead>
+     <tr>
+      <th rowspan="2">SL</th><th rowspan="2">Date</th>
+      <th colspan="2">8 × 10</th><th colspan="2">10 × 14</th><th colspan="2">14 × 17</th>
+      <th rowspan="2" class="wastage-text">Wastage Reason</th><th rowspan="2" class="delete-col">Action</th>
+     </tr>
+     <tr>
+      <th>Used</th><th class="wastage-text">Wastage</th>
+      <th>Used</th><th class="wastage-text">Wastage</th>
+      <th>Used</th><th class="wastage-text">Wastage</th>
+     </tr>
+    </thead>
+    <tbody id="records"></tbody>
+    <tfoot><tr>
+     <td colspan="2">MONTHLY TOTAL</td>
+     <td id="registerUsed810" class="used-cell">0</td><td id="registerWaste810" class="waste-cell">0</td>
+     <td id="registerUsed1014" class="used-cell">0</td><td id="registerWaste1014" class="waste-cell">0</td>
+     <td id="registerUsed1417" class="used-cell">0</td><td id="registerWaste1417" class="waste-cell">0</td>
+     <td></td><td class="delete-col"></td>
+    </tr></tfoot>
+   </table>
+  </div>
+ </section>
+
+ <div class="actions no-print">
+  <button class="green" type="button" onclick="printRegister()">Print / Save PDF</button>
+  <button class="purple" type="button" onclick="exportCSV()">Export Excel (.xls)</button>
+  <button class="soft" type="button" onclick="secureAction(downloadBackup)">Download Full Backup</button>
+  <button class="soft" type="button" onclick="requestRestore()">Restore Backup</button>
+  <input id="backupFile" class="no-print" type="file" accept=".json,application/json" style="display:none" onchange="restoreBackup(event)">
+  <button class="amber" type="button" onclick="secureAction(restoreFromSnapshot)">Recover Auto-Snapshot</button>
+  <button class="soft" type="button" onclick="toggleAuditLog()">Activity Log</button>
+  <button class="danger" type="button" onclick="secureAction(resetMonth)">Clear This Month's Entries</button>
+  <button class="soft" type="button" onclick="changeAdminPassword()">Change Admin Password</button>
+  <button class="soft" type="button" onclick="secureAction(openSettingsModal)">⚙️ Org Settings</button>
+ </div>
+
+ <div class="health-bar no-print" role="status" aria-live="polite">
+  <span id="healthBadge" class="health-pill">DB: VERIFIED</span>
+  <span id="storageQuotaInfo">Storage: Checking...</span>
+  <span>•</span>
+  <span id="storageStatus">Data is saved in this browser. Download a full backup regularly.</span>
+  <span id="backupReminder" class="backup-reminder" hidden>BACKUP DUE — DOWNLOAD FULL JSON BACKUP</span>
+ </div>
+
+ <div id="auditBox" class="audit-box no-print">
+  <h4>SYSTEM AUDIT &amp; ACTIVITY LOG (Last 40 Events)</h4>
+  <ol id="auditList" class="audit-list"></ol>
+ </div>
+
+ <div class="credit">
+  <span class="role-label">DEVELOPED BY</span>
+  <span class="name">SAMIU AFSAN</span>
+  <span class="title">Medical Technologist</span>
+  <span class="degree">D.M.T., B.Sc.</span>
+  <span class="dept">Radiology &amp; Imaging Technology</span>
+</div>
+</div>
+
+<!-- Non-blocking Auto-dismiss Toast Notification -->
+<div id="toastBanner" class="toast-banner no-print" role="status" aria-live="polite"></div>
+
+<script>
+/**
+ * RADXIS FilmOps — Monthly X-Ray Film Register
+ * Features:
+ * - Non-blocking auto-dismiss Toast notifications (zero repetitive OK popups on save)
+ * - Layered persistence: Primary LocalStorage + 3 compatible local snapshots + 17 IndexedDB auto-snapshots + latest mirror
+ * - FNV-1a Integrity Checksum on database & JSON backups to detect partial/corrupted files
+ * - Atomic state rollback on storage write failure
+ * - Cross-tab conflict detection, queued IndexedDB mirror writes, and verified restore paths
+ * - Quota-aware diagnostics, storage-pressure recovery, and global runtime error reporting
+ * - Persistent Browser Storage request (navigator.storage.persist; browser decision is not a lifetime guarantee)
+ * - Strict JSON restore preflight, corruption-safe recovery lock, and backup reminder at 30 entries/month-end
+ * - Low-stock warning indicators & individual Duty delete control
+ * - Audit Trail logging for stock changes, entries, deletions, and restores
+ * - PBKDF2 SHA-256 admin authentication (180,000 iterations)
+ */
+const SIZES = Object.freeze([
+  { id: '810', key: '8 x 10', label: '8 × 10' },
+  { id: '1014', key: '10 x 14', label: '10 × 14' },
+  { id: '1417', key: '14 x 17', label: '14 × 17' }
+]);
+
+
+function safeSetLocalStorage(key, value) {
+  try {
+    localStorage.setItem(key, value);
+    return true;
+  } catch (err) {
+    console.warn('localStorage write failed for', key, err);
+    return false;
+  }
+}
+
+function safeRemoveLocalStorage(key) {
+  try {
+    localStorage.removeItem(key);
+    return true;
+  } catch (err) {
+    console.warn('localStorage remove failed for', key, err);
+    return false;
+  }
+}
+
+const LICENSE_KEY_STORE = 'radxis_license_v1';
+const ORG_CONFIG_STORE = 'radxis_org_config_v1';
+// ⚠️ এই সিক্রেট কোডটি শুধু আপনি জানবেন। কাউকে দেবেন না!
+const LICENSE_SECRET = 'RADXIS_2026_SAMIU_SECRET_#99';
+
+let STAFF = ['B.T.'];
+let orgConfig = {
+  orgName: 'UNREGISTERED ORGANIZATION',
+  location: 'DHAKA, BANGLADESH',
+  dept: 'RADIOLOGY & IMAGING (X-RAY)',
+  staff: ['B.T.']
+};
+
+const MONTHS = Object.freeze([
+  'January', 'February', 'March', 'April', 'May', 'June',
+  'July', 'August', 'September', 'October', 'November', 'December'
+]);
+
+const DB_KEY = 'praavaFilmRegisterDatabase_v2';
+const SNAPSHOT_KEYS = Object.freeze([
+  'praavaFilmRegisterDatabase_backup_v2',
+  'praavaFilmRegisterDatabase_snap_2',
+  'praavaFilmRegisterDatabase_snap_3'
+]);
+const AUTH_KEY = 'praavaFilmRegisterAuth_v1';
+const THEME_KEY = 'praavaFilmRegisterTheme';
+const IDB_NAME = 'PraavaFilmRegisterMirrorDB';
+const IDB_STORE = 'snapshots';
+const IDB_AUTO_SNAPSHOT_STORE = 'autoSnapshots';
+const IDB_VERSION = 2;
+const MAX_AUTO_SNAPSHOTS = 17; // plus 3 compatible LocalStorage slots = 20 total
+const AUTH_ITERATIONS = 180000;
+const LOW_STOCK_THRESHOLD = 15;
+const MAX_AUDIT_ITEMS = 40;
+
+const $ = id => document.getElementById(id);
+
+let entries = [];
+let dutyAssignments = {};
+let stock = { 810: 0, 1014: 0, 1417: 0 };
+let database = {
+  version: 2,
+  months: {},
+  stock: { 810: 0, 1014: 0, 1417: 0 },
+  auditLog: [],
+  updatedAt: null,
+  lastBackupAt: null,
+  lastBackupEntryCount: 0,
+  lastBackupMonthKey: null
+};
+let restoreAuthorized = false;
+let isSavingLocally = false;
+let localSaveTimer = null;
+let toastTimer = null;
+let lastKnownDBPayload = null;
+let pendingExternalSync = false;
+let mirrorWriteQueue = Promise.resolve();
+let runtimeErrorCount = 0;
+let storageRecoveryRequired = false;
+
+/* ---------- Utility, Toast, Checksum & Validation Helpers ---------- */
+
+function showToast(msg, variant = 'success', duration = 2600) {
+  const el = $('toastBanner');
+  if (!el) return;
+  el.textContent = String(msg);
+  el.className = 'toast-banner no-print show' + (variant === 'error' ? ' error' : (variant === 'warn' ? ' warn' : ''));
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    el.classList.remove('show');
+  }, duration);
+}
+
+function escHtml(v) {
+  return String(v ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function safeParse(raw) {
+  if (!raw || typeof raw !== 'string') return null;
+  try {
+    return JSON.parse(raw);
+  } catch (_err) {
+    return null;
+  }
+}
+
+function computeIntegrityHash(dbObj) {
+  const canonical = JSON.stringify({
+    version: dbObj.version || 2,
+    months: dbObj.months || {},
+    stock: dbObj.stock || {}
+  });
+  let hash = 0x811c9dc5;
+  for (let i = 0; i < canonical.length; i++) {
+    hash ^= canonical.charCodeAt(i);
+    hash = Math.imul(hash, 0x01000193);
+  }
+  return (hash >>> 0).toString(16).padStart(8, '0');
+}
+
+function parseStrictNonNegativeInt(raw) {
+  if (typeof raw === 'number') {
+    return Number.isSafeInteger(raw) && raw >= 0 ? raw : null;
+  }
+  const str = String(raw ?? '').trim();
+  if (!/^\d+$/.test(str)) return null;
+  const num = Number(str);
+  return Number.isSafeInteger(num) && num >= 0 ? num : null;
+}
+
+function toSafeNonNegativeInt(val) {
+  const parsed = parseStrictNonNegativeInt(val);
+  return parsed === null ? 0 : parsed;
+}
+
+function safeAddQty(a, b) {
+  const left = parseStrictNonNegativeInt(a);
+  const right = parseStrictNonNegativeInt(b);
+  if (left === null || right === null) return null;
+  const sum = left + right;
+  return Number.isSafeInteger(sum) ? sum : null;
+}
+
+function isPlainRecord(value) {
+  return Boolean(value) && typeof value === 'object' && !Array.isArray(value) &&
+    (Object.getPrototypeOf(value) === Object.prototype || Object.getPrototypeOf(value) === null);
+}
+
+function countAllEntries() {
+  try {
+    return Object.values(database.months || {}).reduce((count, month) =>
+      count + (Array.isArray(month && month.entries) ? month.entries.length : 0), 0);
+  } catch (err) {
+    console.warn('Entry count unavailable:', err);
+    return 0;
+  }
+}
+
+function validQtyObject(obj) {
+  if (!isPlainRecord(obj)) return false;
+  return SIZES.every(s => parseStrictNonNegativeInt(obj[s.key] ?? 0) !== null);
+}
+
+function upgradeStaffName(name) {
+  const clean = String(name ?? '').trim();
+  if (!clean) return '';
+  if (clean === 'SAMIU AFSAN') return 'SAMIU AFSAN (2572)';
+  if (clean === 'MST. RAFIZA KHATUN') return 'MST. RAFIZA KHATUN (2573)';
+  if (clean === 'BT') return 'B.T.';
+  return clean;
+}
+
+function parseIsoDateParts(isoDate) {
+  if (typeof isoDate !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(isoDate)) return null;
+  const [yStr, mStr, dStr] = isoDate.split('-');
+  const year = Number(yStr);
+  const month = Number(mStr) - 1;
+  const day = Number(dStr);
+  const check = new Date(Date.UTC(year, month, day));
+  if (
+    check.getUTCFullYear() !== year ||
+    check.getUTCMonth() !== month ||
+    check.getUTCDate() !== day
+  ) {
+    return null;
+  }
+  return { year, month, day, yStr, mStr, dStr };
+}
+
+function formatDate(v) {
+  const parts = parseIsoDateParts(v);
+  if (!parts) return String(v ?? '');
+  return `${parts.dStr}/${parts.mStr}/${parts.yStr}`;
+}
+
+function dateToday() {
+  return new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+}
+
+function entryQty(e, type, key) {
+  if (!e || typeof e !== 'object') return 0;
+  return toSafeNonNegativeInt((e[type] || {})[key]);
+}
+
+function setStatusMessage(msg, type = 'normal') {
+  const el = $('storageStatus');
+  if (!el) return;
+  el.textContent = msg;
+  if (type === 'success') el.style.color = 'var(--green)';
+  else if (type === 'error') el.style.color = 'var(--red)';
+  else el.style.color = 'var(--muted)';
+}
+
+function setHealthBadge(text, state = 'ok') {
+  const badge = $('healthBadge');
+  if (!badge) return;
+  badge.textContent = text;
+  badge.className = 'health-pill' + (state === 'warn' ? ' warn' : (state === 'err' ? ' err' : ''));
+}
+
+function snapshotAuditLog() {
+  return Array.isArray(database.auditLog)
+    ? database.auditLog.map(item => ({ at: String(item.at ?? ''), msg: String(item.msg ?? '') }))
+    : [];
+}
+
+function restoreAuditLog(prevAudit) {
+  database.auditLog = Array.isArray(prevAudit) ? prevAudit : [];
+  renderAuditLog();
+}
+
+function recordAudit(actionText) {
+  if (!Array.isArray(database.auditLog)) database.auditLog = [];
+  database.auditLog.unshift({
+    at: new Date().toLocaleString(),
+    msg: String(actionText).slice(0, 500)
+  });
+  if (database.auditLog.length > MAX_AUDIT_ITEMS) {
+    database.auditLog = database.auditLog.slice(0, MAX_AUDIT_ITEMS);
+  }
+  renderAuditLog();
+}
+
+function renderAuditLog() {
+  const list = $('auditList');
+  if (!list) return;
+  const logs = Array.isArray(database.auditLog) ? database.auditLog : [];
+  if (!logs.length) {
+    list.innerHTML = '<li>No system activity recorded yet.</li>';
+    return;
+  }
+  list.innerHTML = logs.map(item =>
+    `<li><strong>[${escHtml(item.at)}]</strong> ${escHtml(item.msg)}</li>`
+  ).join('');
+}
+
+function toggleAuditLog() {
+  const box = $('auditBox');
+  if (!box) return;
+  box.classList.toggle('open');
+  if (box.classList.contains('open')) renderAuditLog();
+}
+
+/* ---------- IndexedDB Secondary Mirror & Persistent Storage ---------- */
+
+function openMirrorDB() {
+  return new Promise((resolve, reject) => {
+    if (!window.indexedDB) return resolve(null);
+    let request;
+    try {
+      request = window.indexedDB.open(IDB_NAME, IDB_VERSION);
+    } catch (err) {
+      reject(err);
+      return;
+    }
+    request.onupgradeneeded = () => {
+      const db = request.result;
+      if (!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE);
+      if (!db.objectStoreNames.contains(IDB_AUTO_SNAPSHOT_STORE)) db.createObjectStore(IDB_AUTO_SNAPSHOT_STORE);
+    };
+    let blocked = false;
+    request.onsuccess = () => {
+      if (blocked) request.result.close();
+      else resolve(request.result);
+    };
+    request.onerror = () => reject(request.error || new Error('IndexedDB open failed'));
+    request.onblocked = () => {
+      blocked = true;
+      reject(new Error('IndexedDB upgrade is blocked by another open RADXIS tab. Close other tabs and reload.'));
+    };
+  });
+}
+
+// Serial writes guarantee that an older queued save cannot replace a newer mirror.
+// Three legacy local snapshots + seventeen IndexedDB snapshots = at most twenty.
+function writeIndexedDBMirror(payloadObj) {
+  let immutablePayload;
+  try {
+    immutablePayload = JSON.parse(JSON.stringify(payloadObj));
+  } catch (err) {
+    console.warn('Could not prepare IndexedDB mirror payload:', err);
+    return Promise.resolve(false);
+  }
+
+  mirrorWriteQueue = mirrorWriteQueue.catch(() => {}).then(async () => {
+    let db = null;
+    try {
+      db = await openMirrorDB();
+      if (!db) return false;
+      const savedAt = new Date().toISOString();
+      const snapshotId = `${String(Date.now()).padStart(13, '0')}_${Math.random().toString(36).slice(2, 9)}`;
+      await new Promise((resolve, reject) => {
+        const tx = db.transaction([IDB_STORE, IDB_AUTO_SNAPSHOT_STORE], 'readwrite');
+        const mirrorStore = tx.objectStore(IDB_STORE);
+        const snapshotStore = tx.objectStore(IDB_AUTO_SNAPSHOT_STORE);
+        mirrorStore.put(immutablePayload, 'latest');
+        snapshotStore.put({ createdAt: savedAt, payload: immutablePayload }, snapshotId);
+        const keysRequest = snapshotStore.getAllKeys();
+        keysRequest.onsuccess = () => {
+          const keys = (keysRequest.result || []).map(String).sort();
+          const excess = Math.max(0, keys.length - MAX_AUTO_SNAPSHOTS);
+          keys.slice(0, excess).forEach(key => snapshotStore.delete(key));
+        };
+        keysRequest.onerror = () => {
+          try { tx.abort(); } catch (_err) {}
+        };
+        tx.oncomplete = () => resolve(true);
+        tx.onerror = () => reject(tx.error || new Error('IndexedDB mirror transaction failed'));
+        tx.onabort = () => reject(tx.error || new Error('IndexedDB mirror transaction aborted'));
+      });
+      return true;
+    } catch (err) {
+      console.warn('IndexedDB mirror write skipped:', err);
+      return false;
+    } finally {
+      if (db) db.close();
+    }
+  });
+  return mirrorWriteQueue;
+}
+
+async function readIndexedDBMirror() {
+  let db = null;
+  try {
+    db = await openMirrorDB();
+    if (!db) return null;
+    return await new Promise((resolve, reject) => {
+      const tx = db.transaction(IDB_STORE, 'readonly');
+      const req = tx.objectStore(IDB_STORE).get('latest');
+      req.onsuccess = () => resolve(req.result || null);
+      req.onerror = () => reject(req.error || new Error('IndexedDB mirror read failed'));
+      tx.onabort = () => reject(tx.error || new Error('IndexedDB mirror read aborted'));
+    });
+  } catch (err) {
+    console.warn('IndexedDB mirror read skipped:', err);
+    return null;
+  } finally {
+    if (db) db.close();
+  }
+}
+
+async function readIndexedDBSnapshots() {
+  let db = null;
+  try {
+    db = await openMirrorDB();
+    if (!db || !db.objectStoreNames.contains(IDB_AUTO_SNAPSHOT_STORE)) return [];
+    const rows = await new Promise((resolve, reject) => {
+      const tx = db.transaction(IDB_AUTO_SNAPSHOT_STORE, 'readonly');
+      const req = tx.objectStore(IDB_AUTO_SNAPSHOT_STORE).getAll();
+      req.onsuccess = () => resolve(Array.isArray(req.result) ? req.result : []);
+      req.onerror = () => reject(req.error || new Error('IndexedDB snapshot read failed'));
+      tx.onabort = () => reject(tx.error || new Error('IndexedDB snapshot read aborted'));
+    });
+    return rows.filter(row => row && row.payload).sort((a, b) => timestampValue(b.createdAt) - timestampValue(a.createdAt));
+  } catch (err) {
+    console.warn('IndexedDB snapshot list unavailable:', err);
+    return [];
+  } finally {
+    if (db) db.close();
+  }
+}
+
+async function initDurableStorage() {
+  let persistent = false;
+  try {
+    if (navigator.storage && typeof navigator.storage.persisted === 'function') {
+      persistent = await navigator.storage.persisted();
+    }
+    if (!persistent && navigator.storage && typeof navigator.storage.persist === 'function') {
+      persistent = await navigator.storage.persist();
+    }
+  } catch (err) {
+    console.warn('Persistent storage request was unavailable:', err);
+  }
+  updateStorageDiagnostics();
+  if (persistent) {
+    setStatusMessage('Browser persistent storage is enabled. Keep external JSON backups as an additional safeguard.', 'success');
+  } else {
+    setStatusMessage('Browser storage is active, but permanent retention is not guaranteed. Download external JSON backups regularly.', 'normal');
+  }
+}
+
+function updateStorageDiagnostics() {
+  try {
+    // Count only RADXIS-owned keys; unrelated sites/apps on the same origin are excluded.
+    const appKeys = [DB_KEY, ...SNAPSHOT_KEYS, AUTH_KEY, THEME_KEY, LICENSE_KEY_STORE, ORG_CONFIG_STORE];
+    let totalBytes = 0;
+    appKeys.forEach(key => {
+      const value = localStorage.getItem(key) || '';
+      totalBytes += (key.length + value.length) * 2;
+    });
+    const kb = (totalBytes / 1024).toFixed(1);
+    const monthCount = Object.keys(database.months || {}).length;
+    const entryCount = Object.values(database.months || {}).reduce(
+      (acc, month) => acc + (Array.isArray(month.entries) ? month.entries.length : 0), 0
+    );
+    const infoEl = $('storageQuotaInfo');
+    if (infoEl) infoEl.textContent = `RADXIS Storage: ${kb} KB • ${monthCount} Month(s) • ${entryCount} Entry Record(s)`;
+
+    if (totalBytes > 3.8 * 1024 * 1024) {
+      setHealthBadge('DB: HIGH USAGE — EXPORT BACKUP', 'warn');
+    }
+    if (navigator.storage && typeof navigator.storage.estimate === 'function') {
+      navigator.storage.estimate().then(estimate => {
+        const usage = Number(estimate.usage || 0);
+        const quota = Number(estimate.quota || 0);
+        if (!quota) return;
+        const pct = Math.min(100, Math.round((usage / quota) * 100));
+        if (infoEl) infoEl.textContent = `RADXIS Storage: ${kb} KB • Browser usage ${pct}% • ${monthCount} Month(s) • ${entryCount} Entry Record(s)`;
+        if (pct >= 85) setHealthBadge('DB: STORAGE NEAR LIMIT — EXPORT BACKUP', 'warn');
+      }).catch(() => {});
+    }
+  } catch (err) {
+    console.warn('Storage diagnostics unavailable:', err);
+  }
+}
+
+/* ---------- Data Normalization & Multi-Layer Storage ---------- */
+
+function normalizeEntry(e) {
+  if (!e || typeof e !== 'object') return null;
+  const parts = parseIsoDateParts(String(e.date || ''));
+  const staff = upgradeStaffName(e.staff);
+  if (!parts) return null;
+  if (!validQtyObject(e.good) || !validQtyObject(e.waste)) return null;
+
+  return {
+    id: String(e.id || `migrated_${Date.now()}_${Math.random().toString(36).slice(2)}`),
+    date: String(e.date),
+    staff,
+    good: Object.fromEntries(SIZES.map(s => [s.key, toSafeNonNegativeInt(e.good[s.key])])),
+    waste: Object.fromEntries(SIZES.map(s => [s.key, toSafeNonNegativeInt(e.waste[s.key])])),
+    reason: String(e.reason ?? '').trim()
+  };
+}
+
+function normalizeDuty(input) {
+  const result = {};
+  if (!input || typeof input !== 'object') return result;
+
+  Object.keys(input).forEach(date => {
+    if (!parseIsoDateParts(date)) return;
+    const raw = input[date];
+    let list = [];
+    if (Array.isArray(raw)) {
+      list = raw;
+    } else if (raw && typeof raw === 'object') {
+      if (raw.staff1) list.push({ name: raw.staff1, shift: String(raw.shift1 || 'Morning').replace(' Shift', '') });
+      if (raw.staff2) list.push({ name: raw.staff2, shift: String(raw.shift2 || 'Evening').replace(' Shift', '') });
+    }
+    const cleaned = list
+      .filter(x => x && x.name)
+      .slice(0, 2)
+      .map(x => ({
+        name: upgradeStaffName(x.name),
+        shift: x.shift === 'Evening' ? 'Evening' : 'Morning'
+      }))
+      .filter(x => Boolean(x.name));
+
+    if (cleaned.length) result[date] = cleaned;
+  });
+
+  return result;
+}
+
+function hasValidIntegrityChecksum(rawObj) {
+  if (!rawObj || typeof rawObj !== 'object') return false;
+  // Older version-2 records without a checksum remain readable for backward compatibility.
+  if (rawObj.checksum === undefined || rawObj.checksum === null || rawObj.checksum === '') return true;
+  if (typeof rawObj.checksum !== 'string' || !/^[a-f0-9]{8}$/i.test(rawObj.checksum)) return false;
+  return computeIntegrityHash(rawObj) === rawObj.checksum.toLowerCase();
+}
+
+function sanitizeDatabaseObject(rawObj) {
+  try {
+    if (!isPlainRecord(rawObj) || rawObj.version !== 2 ||
+        !isPlainRecord(rawObj.months) || !isPlainRecord(rawObj.stock)) return null;
+    if (!hasValidIntegrityChecksum(rawObj)) return null;
+
+    const cleanMonths = Object.create(null);
+    Object.keys(rawObj.months).forEach(key => {
+      if (!/^\d{4}_(?:[0-9]|1[01])$/.test(key)) return;
+      const month = rawObj.months[key];
+      if (!isPlainRecord(month)) return;
+      const sourceEntries = Array.isArray(month.entries) ? month.entries : [];
+      cleanMonths[key] = {
+        entries: sourceEntries.map(normalizeEntry).filter(Boolean),
+        dutyAssignments: normalizeDuty(month.dutyAssignments)
+      };
+    });
+
+    const cleanStock = { 810: 0, 1014: 0, 1417: 0 };
+    SIZES.forEach(size => {
+      const parsed = parseStrictNonNegativeInt(rawObj.stock[size.id] ?? 0);
+      if (parsed === null) throw new Error(`Invalid stock value for ${size.label}.`);
+      cleanStock[size.id] = parsed;
+    });
+
+    const cleanAudit = Array.isArray(rawObj.auditLog)
+      ? rawObj.auditLog.filter(item => item && typeof item === 'object').slice(0, MAX_AUDIT_ITEMS).map(item => ({
+          at: String(item.at ?? '').slice(0, 100),
+          msg: String(item.msg ?? '').slice(0, 500)
+        }))
+      : [];
+
+    const entryCount = parseStrictNonNegativeInt(rawObj.lastBackupEntryCount ?? 0);
+    if (entryCount === null) return null;
+    const backupMonth = rawObj.lastBackupMonthKey == null ? null : String(rawObj.lastBackupMonthKey);
+    if (backupMonth !== null && !/^\d{4}_(?:[0-9]|1[01])$/.test(backupMonth)) return null;
+
+    return {
+      version: 2,
+      months: cleanMonths,
+      stock: cleanStock,
+      auditLog: cleanAudit,
+      updatedAt: rawObj.updatedAt ? String(rawObj.updatedAt).slice(0, 50) : null,
+      lastBackupAt: rawObj.lastBackupAt ? String(rawObj.lastBackupAt).slice(0, 50) : null,
+      lastBackupEntryCount: entryCount,
+      lastBackupMonthKey: backupMonth
+    };
+  } catch (err) {
+    console.warn('Database validation failed:', err);
+    return null;
+  }
+}
+
+// Strict preflight validation is used only for external JSON restore. It rejects
+// malformed structure before any live state is changed or saved.
+function validateBackupStructure(rawObj) {
+  if (!isPlainRecord(rawObj) || rawObj.version !== 2) throw new Error('Unsupported or invalid backup version.');
+  if (!isPlainRecord(rawObj.months) || !isPlainRecord(rawObj.stock)) throw new Error('Backup is missing the required months or stock object.');
+  if (rawObj.checksum !== undefined && !hasValidIntegrityChecksum(rawObj)) throw new Error('Backup checksum mismatch — file may be corrupted.');
+  for (const size of SIZES) {
+    if (parseStrictNonNegativeInt(rawObj.stock[size.id]) === null) throw new Error(`Invalid stock value for ${size.label} in backup.`);
+  }
+  const seenIds = new Set();
+  for (const [key, month] of Object.entries(rawObj.months)) {
+    if (!/^\d{4}_(?:[0-9]|1[01])$/.test(key) || !isPlainRecord(month)) throw new Error(`Invalid month record: ${key}.`);
+    if (!Array.isArray(month.entries)) throw new Error(`Entries list is invalid for ${key}.`);
+    if (month.dutyAssignments !== undefined && !isPlainRecord(month.dutyAssignments)) throw new Error(`Duty records are invalid for ${key}.`);
+    const [year, monthIndex] = key.split('_').map(Number);
+    const seenDates = new Set();
+    for (const entry of month.entries) {
+      const normalized = normalizeEntry(entry);
+      if (!normalized || !entry || typeof entry.id !== 'string' || !entry.id.trim()) throw new Error(`Invalid film entry in ${key}.`);
+      const parts = parseIsoDateParts(entry.date);
+      if (!parts || parts.year !== year || parts.month !== monthIndex) throw new Error(`Entry date does not match its month (${key}).`);
+      if (!isPlainRecord(entry.good) || !isPlainRecord(entry.waste) || !validQtyObject(entry.good) || !validQtyObject(entry.waste)) throw new Error(`Invalid film quantity in ${key}.`);
+      if (seenIds.has(entry.id)) throw new Error('Duplicate entry IDs found in backup.');
+      if (seenDates.has(entry.date)) throw new Error(`Duplicate daily entry date found in backup (${entry.date}).`);
+      seenIds.add(entry.id);
+      seenDates.add(entry.date);
+    }
+    for (const date of Object.keys(month.dutyAssignments || {})) {
+      const parts = parseIsoDateParts(date);
+      if (!parts || parts.year !== year || parts.month !== monthIndex) throw new Error(`Duty date does not match its month (${key}).`);
+      const dutyValue = month.dutyAssignments[date];
+      if (Array.isArray(dutyValue)) {
+        if (dutyValue.length > 2 || dutyValue.some(person => !isPlainRecord(person) || typeof person.name !== 'string' || !person.name.trim())) {
+          throw new Error(`Invalid duty entry for ${date}.`);
+        }
+      } else if (isPlainRecord(dutyValue)) {
+        const validLegacyName = value => value === undefined || value === null || (typeof value === 'string' && value.trim().length > 0);
+        if (!validLegacyName(dutyValue.staff1) || !validLegacyName(dutyValue.staff2) ||
+            (!dutyValue.staff1 && !dutyValue.staff2)) throw new Error(`Invalid duty entry for ${date}.`);
+      } else {
+        throw new Error(`Invalid duty entry for ${date}.`);
+      }
+    }
+  }
+  if (rawObj.auditLog !== undefined && !Array.isArray(rawObj.auditLog)) throw new Error('Backup activity log is invalid.');
+  const clean = sanitizeDatabaseObject(rawObj);
+  if (!clean) throw new Error('Backup structure or integrity validation failed.');
+  return clean;
+}
+
+function rotateSnapshots(previousRawPayload) {
+  if (!previousRawPayload) return;
+  try {
+    const snap1 = localStorage.getItem(SNAPSHOT_KEYS[0]);
+    const snap2 = localStorage.getItem(SNAPSHOT_KEYS[1]);
+    if (snap2) localStorage.setItem(SNAPSHOT_KEYS[2], snap2);
+    if (snap1) localStorage.setItem(SNAPSHOT_KEYS[1], snap1);
+    localStorage.setItem(SNAPSHOT_KEYS[0], previousRawPayload);
+  } catch (err) {
+    console.warn('Snapshot rotation warning:', err);
+  }
+}
+
+function readDatabase() {
+  try {
+    storageRecoveryRequired = false;
+    const currentRaw = localStorage.getItem(DB_KEY);
+    lastKnownDBPayload = currentRaw;
+    const sources = [DB_KEY, ...SNAPSHOT_KEYS];
+    let candidate = null;
+    let recoveredFrom = null;
+    let anyAppPayload = Boolean(currentRaw);
+
+    for (const key of sources) {
+      const raw = key === DB_KEY ? currentRaw : localStorage.getItem(key);
+      if (raw) anyAppPayload = true;
+      const parsed = safeParse(raw);
+      const sanitized = sanitizeDatabaseObject(parsed);
+      if (sanitized) {
+        candidate = sanitized;
+        recoveredFrom = key;
+        break;
+      }
+    }
+
+    if (candidate) {
+      database = candidate;
+      if (recoveredFrom !== DB_KEY) {
+        if (persistDatabase(false, false)) {
+          setHealthBadge('DB: RECOVERED FROM SNAPSHOT', 'warn');
+          setStatusMessage('The primary database was invalid. A verified automatic snapshot was recovered.', 'success');
+        } else {
+          setHealthBadge('DB: RECOVERY AVAILABLE — SAVE BLOCKED', 'err');
+        }
+      } else {
+        setHealthBadge('DB: VERIFIED', 'ok');
+      }
+      return;
+    }
+
+    const migrated = {
+      version: 2, months: {}, stock: { 810: 0, 1014: 0, 1417: 0 },
+      auditLog: [], updatedAt: new Date().toISOString(), lastBackupAt: null,
+      lastBackupEntryCount: 0, lastBackupMonthKey: null
+    };
+    for (let year = 2000; year <= 2100; year++) {
+      for (let month = 0; month < 12; month++) {
+        const old = safeParse(localStorage.getItem(`praavaSimpleRegister_${year}_${month}`))
+          || safeParse(localStorage.getItem(`praavaFilmRegister_${year}_${month}`));
+        if (old && (Array.isArray(old.entries) || old.dutyAssignments)) {
+          migrated.months[`${year}_${month}`] = {
+            entries: (old.entries || []).map(normalizeEntry).filter(Boolean),
+            dutyAssignments: normalizeDuty(old.dutyAssignments)
+          };
+        }
+      }
+    }
+    const oldStock = safeParse(localStorage.getItem('praavaCurrentPrinterStock'));
+    if (oldStock && typeof oldStock === 'object') {
+      SIZES.forEach(size => { migrated.stock[size.id] = toSafeNonNegativeInt(oldStock[size.id]); });
+    }
+    database = migrated;
+
+    if (anyAppPayload) {
+      // Preserve damaged data for manual recovery; never silently overwrite it with an empty database.
+      storageRecoveryRequired = true;
+      setHealthBadge('DB: RECOVERY REQUIRED', 'err');
+      setStatusMessage('Stored RADXIS data could not be verified. New saves are blocked to prevent overwriting possible records. Restore a valid JSON backup or recover a verified snapshot.', 'error');
+    } else if (persistDatabase(false, false)) {
+      setHealthBadge('DB: INITIALIZED', 'ok');
+    } else {
+      setHealthBadge('DB: INITIALIZATION SAVE FAILED', 'err');
+    }
+  } catch (err) {
+    console.error('Database read error:', err);
+    storageRecoveryRequired = true;
+    database = { version: 2, months: {}, stock: { 810: 0, 1014: 0, 1417: 0 }, auditLog: [], updatedAt: null, lastBackupAt: null, lastBackupEntryCount: 0, lastBackupMonthKey: null };
+    setHealthBadge('DB: STORAGE WARNING', 'err');
+    setStatusMessage('Browser storage could not be read. New saves are blocked. Restore a verified JSON backup or recover a verified snapshot.', 'error');
+  }
+}
+
+function databaseHasUsefulData(db) {
+  if (!db || !db.months || typeof db.months !== 'object') return false;
+  const hasMonthlyRecords = Object.values(db.months).some(month =>
+    (Array.isArray(month.entries) && month.entries.length > 0) ||
+    (month.dutyAssignments && Object.keys(month.dutyAssignments).length > 0)
+  );
+  const hasStock = SIZES.some(size => toSafeNonNegativeInt((db.stock || {})[size.id]) > 0);
+  return hasMonthlyRecords || hasStock;
+}
+
+function timestampValue(value) {
+  const parsed = Date.parse(String(value || ''));
+  return Number.isFinite(parsed) ? parsed : 0;
+}
+
+function updateBackupReminder() {
+  try {
+    const badge = $('backupReminder');
+    if (!badge) return;
+    const totalEntries = countAllEntries();
+    const backedUpEntries = toSafeNonNegativeInt(database.lastBackupEntryCount);
+    const entriesSinceBackup = Math.max(0, totalEntries - backedUpEntries);
+    const now = new Date();
+    const closedMonthsWithData = Object.entries(database.months || {})
+      .filter(([key, month]) => {
+        if (!/^\d{4}_(?:[0-9]|1[01])$/.test(key) || !isPlainRecord(month)) return false;
+        const [year, monthIndex] = key.split('_').map(Number);
+        const hasData = (Array.isArray(month.entries) && month.entries.length > 0) ||
+          (month.dutyAssignments && Object.keys(month.dutyAssignments).length > 0);
+        const monthIsClosed = now.getTime() >= new Date(year, monthIndex + 1, 1).getTime();
+        const isLastCalendarDay = now.getFullYear() === year && now.getMonth() === monthIndex &&
+          now.getDate() === new Date(year, monthIndex + 1, 0).getDate();
+        return hasData && (monthIsClosed || isLastCalendarDay);
+      })
+      .sort((a, b) => {
+        const [aYear, aMonth] = a[0].split('_').map(Number);
+        const [bYear, bMonth] = b[0].split('_').map(Number);
+        return bYear - aYear || bMonth - aMonth;
+      });
+    const latestClosedMonthKey = closedMonthsWithData.length ? closedMonthsWithData[0][0] : null;
+    const lastBackupTime = timestampValue(database.lastBackupAt);
+    const dataChangedAfterBackup = timestampValue(database.updatedAt) > lastBackupTime;
+    const monthBackupDue = Boolean(latestClosedMonthKey) &&
+      (database.lastBackupMonthKey !== latestClosedMonthKey || dataChangedAfterBackup);
+    const countBackupDue = entriesSinceBackup >= 30;
+
+    if (monthBackupDue || countBackupDue) {
+      badge.hidden = false;
+      badge.textContent = countBackupDue
+        ? `BACKUP DUE — ${entriesSinceBackup} NEW ENTRIES`
+        : `MONTH-END BACKUP DUE — ${latestClosedMonthKey.replace('_', '/')}`;
+      badge.title = 'Click Download Full Backup to save a JSON copy outside this browser.';
+    } else {
+      badge.hidden = true;
+      badge.textContent = 'BACKUP UP TO DATE';
+      badge.title = '';
+    }
+  } catch (err) {
+    console.warn('Backup reminder update failed:', err);
+  }
+}
+
+async function recoverFromIndexedDBIfNeeded() {
+  const mirror = await readIndexedDBMirror();
+  const sanitized = sanitizeDatabaseObject(mirror);
+  if (!sanitized || !databaseHasUsefulData(sanitized)) return false;
+
+  const localHasData = databaseHasUsefulData(database);
+  const localTime = timestampValue(database.updatedAt);
+  const mirrorTime = timestampValue(sanitized.updatedAt);
+  // Recover from IndexedDB not only when local storage is empty, but also when
+  // its verified mirror contains a newer version than a recovered local snapshot.
+  const mirrorIsNewer = !localHasData || mirrorTime > localTime;
+  if (!mirrorIsNewer) return false;
+
+  const previousDatabase = database;
+  const previousStock = { ...stock };
+  const previousRecoveryState = storageRecoveryRequired;
+  storageRecoveryRequired = false;
+  database = sanitized;
+  if (!persistDatabase(false, true)) {
+    database = previousDatabase;
+    stock = previousStock;
+    storageRecoveryRequired = previousRecoveryState;
+    setHealthBadge('DB: MIRROR FOUND — RESTORE SAVE FAILED', 'err');
+    setStatusMessage('A verified browser mirror was found, but it could not be committed to primary storage. Do not close this page; export a backup if possible.', 'error');
+    return false;
+  }
+  stock = { ...database.stock };
+  extendYearOptionsFromDatabase();
+  loadMonth();
+  render();
+  setHealthBadge('DB: RESTORED FROM MIRROR', 'warn');
+  setStatusMessage('Recovered the latest verified register data from the browser IndexedDB mirror.', 'success');
+  showToast('Latest verified data recovered from browser mirror.', 'warn', 5000);
+  return true;
+}
+
+function persistDatabase(makeBackup = true, updateMirror = true) {
+  isSavingLocally = true;
+  if (localSaveTimer) clearTimeout(localSaveTimer);
+  let currentRaw = null;
+  let payload = null;
+  try {
+    if (storageRecoveryRequired) throw new Error('Recovery is required before saving new data. Restore a verified backup first.');
+    currentRaw = localStorage.getItem(DB_KEY);
+    // Do not silently overwrite another tab's newer work.
+    if (currentRaw !== lastKnownDBPayload) {
+      const conflict = new Error('Another RADXIS tab changed the database. Reload this page before saving again.');
+      conflict.code = 'RADxIS_TAB_CONFLICT';
+      throw conflict;
+    }
+
+    database.checksum = computeIntegrityHash(database);
+    payload = JSON.stringify(database);
+    if (makeBackup && currentRaw && currentRaw !== payload) rotateSnapshots(currentRaw);
+
+    try {
+      localStorage.setItem(DB_KEY, payload);
+    } catch (writeError) {
+      // Quota fallback: free the oldest automatic snapshot only, then retry once.
+      try {
+        localStorage.removeItem(SNAPSHOT_KEYS[2]);
+        localStorage.setItem(DB_KEY, payload);
+      } catch (_retryError) {
+        throw writeError;
+      }
+    }
+
+    const verified = localStorage.getItem(DB_KEY);
+    if (verified !== payload || !hasValidIntegrityChecksum(safeParse(verified))) {
+      throw new Error('Primary storage write verification failed.');
+    }
+
+    lastKnownDBPayload = payload;
+    if (updateMirror) writeIndexedDBMirror(safeParse(payload)).catch(err => console.warn('Mirror queue warning:', err));
+    updateStorageDiagnostics();
+    setHealthBadge('DB: VERIFIED', 'ok');
+    setStatusMessage(`Saved & verified • Last saved: ${new Date().toLocaleString()}`, 'success');
+    return true;
+  } catch (err) {
+    console.error('Persist error:', err);
+    if (err && err.code === 'RADxIS_TAB_CONFLICT') {
+      setHealthBadge('DB: MULTI-TAB CONFLICT', 'err');
+      setStatusMessage('Another RADXIS tab has newer data. This save was blocked to prevent overwriting it. Reload the page, then re-enter the unsaved change.', 'error');
+      showToast('Save blocked: another tab updated the register. Reload before continuing.', 'error', 5200);
+    } else {
+      setHealthBadge('DB: SAVE ERROR', 'err');
+      setStatusMessage('SAVE ERROR: Browser storage may be full or unavailable. Download a backup if possible and avoid closing this page.', 'error');
+      showToast('Data could not be saved to browser storage. Export a backup immediately.', 'error', 6000);
+    }
+    return false;
+  } finally {
+    localSaveTimer = setTimeout(() => {
+      isSavingLocally = false;
+      if (pendingExternalSync) {
+        pendingExternalSync = false;
+        setTimeout(syncFromExternalStorage, 0);
+      }
+    }, 160);
+  }
+}
+
+function monthKey() {
+  return `${$('year').value}_${$('month').value}`;
+}
+
+function loadMonth() {
+  try {
+    const saved = database.months[monthKey()] || {};
+    entries = Array.isArray(saved.entries) ? saved.entries.map(normalizeEntry).filter(Boolean) : [];
+    dutyAssignments = normalizeDuty(saved.dutyAssignments);
+  } catch (err) {
+    console.error('Month load error:', err);
+    entries = [];
+    dutyAssignments = {};
+  }
+}
+
+function nextDatabaseTimestamp(previousValue) {
+  const previous = timestampValue(previousValue);
+  return new Date(Math.max(Date.now(), previous + 1)).toISOString();
+}
+
+function saveMonth() {
+  let key;
+  let previousMonth;
+  let previousStock;
+  let previousUpdatedAt;
+  try {
+    key = monthKey();
+    previousMonth = database.months[key];
+    previousStock = { ...database.stock };
+    previousUpdatedAt = database.updatedAt;
+    database.months[key] = {
+      entries: entries.map(normalizeEntry).filter(Boolean),
+      dutyAssignments: normalizeDuty(dutyAssignments)
+    };
+    database.stock = { ...stock };
+    database.updatedAt = nextDatabaseTimestamp(database.updatedAt);
+
+    const ok = persistDatabase(true);
+    if (!ok) {
+      if (previousMonth === undefined) delete database.months[key];
+      else database.months[key] = previousMonth;
+      database.stock = previousStock;
+      database.updatedAt = previousUpdatedAt;
+      return false;
+    }
+    updateBackupReminder();
+    return true;
+  } catch (err) {
+    console.error('saveMonth error:', err);
+    if (key && previousStock) {
+      if (previousMonth === undefined) delete database.months[key];
+      else database.months[key] = previousMonth;
+      database.stock = previousStock;
+      database.updatedAt = previousUpdatedAt;
+    }
+    setStatusMessage('Could not safely save this month. No further changes should be made until storage is checked.', 'error');
+    return false;
+  }
+}
+
+function extendYearOptionsFromDatabase() {
+  try {
+    const select = $('year');
+    if (!select) return;
+    const selectedYear = String(select.value || new Date().getFullYear());
+    const yearSet = new Set(Array.from(select.options).map(option => String(option.value)).filter(value => /^\d{4}$/.test(value)));
+    Object.keys(database.months || {}).forEach(key => {
+      const match = /^(\d{4})_(?:[0-9]|1[01])$/.exec(key);
+      if (match) yearSet.add(match[1]);
+    });
+    const sortedYears = Array.from(yearSet).sort((a, b) => Number(a) - Number(b));
+    const fragment = document.createDocumentFragment();
+    sortedYears.forEach(year => fragment.appendChild(new Option(year, year)));
+    select.replaceChildren(fragment);
+    select.value = yearSet.has(selectedYear) ? selectedYear : String(new Date().getFullYear());
+  } catch (err) {
+    console.warn('Historical year filter setup failed:', err);
+  }
+}
+
+function loadStock() {
+  readDatabase();
+  stock = {
+    810: toSafeNonNegativeInt(database.stock['810']),
+    1014: toSafeNonNegativeInt(database.stock['1014']),
+    1417: toSafeNonNegativeInt(database.stock['1417'])
+  };
+  extendYearOptionsFromDatabase();
+}
+
+function saveStock() {
+  try {
+    if (storageRecoveryRequired) { alert("Browser storage requires recovery first. Restore a verified JSON backup or snapshot before saving stock."); return; }
+    const next = {};
+    for (const s of SIZES) {
+      const inputEl = $(`stock_${s.id}`);
+      const parsed = inputEl ? parseStrictNonNegativeInt(inputEl.value) : null;
+      if (parsed === null) {
+        alert(`Please enter a valid whole number (0 or more) for ${s.label} stock.`);
+        if (inputEl) inputEl.focus();
+        return;
+      }
+      next[s.id] = parsed;
+    }
+
+    const previous = { ...stock };
+    const prevAudit = snapshotAuditLog();
+    stock = next;
+    recordAudit(`Printer stock updated: 8×10=${next[810]}, 10×14=${next[1014]}, 14×17=${next[1417]}`);
+    if (!saveMonth()) {
+      stock = previous;
+      restoreAuditLog(prevAudit);
+      renderStock();
+      return;
+    }
+    renderStock();
+    showToast('Current printer stock saved and verified.');
+  } catch (err) {
+    console.error('saveStock error:', err);
+    alert('Could not save printer stock due to an unexpected input error.');
+  }
+}
+
+/* ---------- Period, Staff & B.T. ID Controls ---------- */
+
+function setupPeriod() {
+  const monthSel = $('month');
+  const yearSel = $('year');
+  monthSel.innerHTML = '';
+  yearSel.innerHTML = '';
+
+  MONTHS.forEach((m, i) => monthSel.add(new Option(m, String(i))));
+  const now = new Date();
+  const currentYear = now.getFullYear();
+  for (let y = currentYear - 3; y <= currentYear + 10; y++) {
+    yearSel.add(new Option(String(y), String(y)));
+  }
+
+  monthSel.value = String(now.getMonth());
+  yearSel.value = String(currentYear);
+  updatePeriodLabel();
+}
+
+function updatePeriodLabel() {
+  const mText = $('month').selectedOptions[0]?.text || '';
+  const yText = $('year').value || '';
+  const label = `${mText} ${yText}`.trim();
+  $('periodLabel').value = label;
+  $('printPeriod').textContent = label;
+}
+
+function fillStaff() {
+  ['staff', 'dutyName'].forEach(id => {
+    const el = $(id);
+    if (!el) return;
+    el.innerHTML = '<option value="">Select Name</option>';
+    STAFF.forEach(n => el.add(new Option(n, n)));
+  });
+}
+
+function toggleBtField(selectId, inputId) {
+  const sel = $(selectId);
+  const inp = $(inputId);
+  if (!sel || !inp) return;
+  if (sel.value === 'B.T.') {
+    inp.style.display = 'block';
+    inp.focus();
+  } else {
+    inp.style.display = 'none';
+    inp.value = '';
+  }
+}
+
+function resolveStaffValue(selectId, inputId) {
+  const sel = $(selectId);
+  if (!sel || !sel.value) return '';
+  if (sel.value === 'B.T.') {
+    const btId = String($(inputId)?.value ?? '').trim().replace(/[^a-zA-Z0-9_-]/g, '');
+    if (!btId) return null;
+    return `B.T. (${btId})`;
+  }
+  return sel.value;
+}
+
+/* ---------- Calculations & Rendering ---------- */
+
+function totals() {
+  const t = {
+    good: { '8 x 10': 0, '10 x 14': 0, '14 x 17': 0 },
+    waste: { '8 x 10': 0, '10 x 14': 0, '14 x 17': 0 }
+  };
+  try {
+    entries.forEach(e => {
+      SIZES.forEach(size => {
+        const good = safeAddQty(t.good[size.key], entryQty(e, 'good', size.key));
+        const waste = safeAddQty(t.waste[size.key], entryQty(e, 'waste', size.key));
+        if (good === null || waste === null) throw new Error('Film totals exceed the safe integer range.');
+        t.good[size.key] = good;
+        t.waste[size.key] = waste;
+      });
+    });
+    return t;
+  } catch (err) {
+    console.error('Film total calculation failed:', err);
+    setHealthBadge('DB: CALCULATION WARNING', 'err');
+    setStatusMessage('A quantity total could not be calculated safely. Verify the affected records and restore a valid backup if needed.', 'error');
+    return { good: { '8 x 10': 0, '10 x 14': 0, '14 x 17': 0 }, waste: { '8 x 10': 0, '10 x 14': 0, '14 x 17': 0 } };
+  }
+}
+
+function renderStock() {
+  try {
+    $('stockCards').innerHTML = SIZES.map(s => {
+      const qty = toSafeNonNegativeInt(stock[s.id]);
+      const stateClass = qty === 0 ? ' zero-stock' : (qty <= LOW_STOCK_THRESHOLD ? ' low-stock' : '');
+      const badgeText = qty === 0 ? 'OUT OF STOCK' : (qty <= LOW_STOCK_THRESHOLD ? 'LOW STOCK — REFILL SOON' : 'STOCK OK');
+      return `<div class="stock-card${stateClass}">
+        <h3>${escHtml(s.label)} FILM</h3>
+        <strong>${qty}</strong>
+        <small>pieces currently in printer</small>
+        <span class="stock-badge">${badgeText}</span>
+        <input id="stock_${s.id}" type="number" min="0" step="1" value="${qty}" aria-label="${escHtml(s.label)} current printer stock">
+      </div>`;
+    }).join('');
+    const snapshotIds = {810: 'printStock810', 1014: 'printStock1014', 1417: 'printStock1417'};
+    SIZES.forEach(size => {
+      const target = $(snapshotIds[size.id]);
+      if (target) target.textContent = String(toSafeNonNegativeInt(stock[size.id]));
+    });
+    const asOf = $('printStockAsOf');
+    if (asOf) asOf.textContent = `Current printer balance captured on ${formatDate(dateToday())}`;
+  } catch (err) {
+    console.error('Stock display calculation failed:', err);
+    setHealthBadge('DB: STOCK DISPLAY WARNING', 'err');
+    setStatusMessage('Stock values could not be safely displayed. Verify saved data before continuing.', 'error');
+  }
+}
+
+function addEntry() {
+  try {
+    if (storageRecoveryRequired) { alert("Browser storage requires recovery first. Restore a verified JSON backup or snapshot before saving entries."); return; }
+    const date = $('entryDate').value;
+    const dateParts = parseIsoDateParts(date);
+    if (!dateParts) {
+      alert('Please select a valid Date.');
+      $('entryDate').focus();
+      return;
+    }
+
+    if (entries.some(entry => entry.date === date)) {
+      alert('An entry for this date already exists. Delete the existing date entry before adding a replacement.');
+      return;
+    }
+
+    const selectedMonth = parseStrictNonNegativeInt($('month').value);
+    const selectedYear = parseStrictNonNegativeInt($('year').value);
+    if (dateParts.month !== selectedMonth || dateParts.year !== selectedYear) {
+      alert('The entry date must belong to the currently selected Month and Year.');
+      return;
+    }
+
+    const good = {};
+    const waste = {};
+    for (const s of SIZES) {
+      const gVal = parseStrictNonNegativeInt($(`good${s.id}`).value);
+      const wVal = parseStrictNonNegativeInt($(`waste${s.id}`).value);
+      if (gVal === null || wVal === null) {
+        alert(`Please enter valid whole numbers (0 or more) for ${s.label}.`);
+        return;
+      }
+      good[s.key] = gVal;
+      waste[s.key] = wVal;
+    }
+
+    const totalGood = SIZES.reduce((acc, size) => safeAddQty(acc, good[size.key]), 0);
+    const totalWaste = SIZES.reduce((acc, size) => safeAddQty(acc, waste[size.key]), 0);
+    if (totalGood === null || totalWaste === null || safeAddQty(totalGood, totalWaste) === null) {
+      alert('The entered quantity is too large to process safely.');
+      return;
+    }
+    if (totalGood + totalWaste === 0) {
+      alert('Please enter at least one film quantity (Used or Wastage).');
+      return;
+    }
+
+    const reason = String($('reason').value ?? '').trim();
+    if (totalWaste > 0 && !reason) {
+      alert('Please enter the wastage reason because wastage quantity is greater than 0.');
+      $('reason').focus();
+      return;
+    }
+
+    for (const s of SIZES) {
+      const needed = safeAddQty(good[s.key], waste[s.key]);
+      const available = parseStrictNonNegativeInt(stock[s.id]);
+      if (needed === null || available === null) {
+        alert(`Invalid or excessive stock/quantity value for ${s.label}.`);
+        return;
+      }
+      if (needed > available) {
+        alert(`Not enough ${s.label} film in Current Stock (${available} pcs available, ${needed} pcs required). Update stock first.`);
+        return;
+      }
+    }
+
+    const prevEntries = entries.map(e => ({ ...e, good: { ...e.good }, waste: { ...e.waste } }));
+    const prevStock = { ...stock };
+    const prevAudit = snapshotAuditLog();
+
+    const newEntry = {
+      id: `${Date.now()}_${Math.random().toString(36).slice(2, 9)}`,
+      date,
+      staff: '',
+      good,
+      waste,
+      reason
+    };
+
+    entries = [...entries, newEntry];
+    SIZES.forEach(s => {
+      const needed = safeAddQty(good[s.key], waste[s.key]);
+      const nextStock = needed === null ? null : toSafeNonNegativeInt(stock[s.id]) - needed;
+      if (nextStock === null || !Number.isSafeInteger(nextStock) || nextStock < 0) throw new Error(`Stock underflow prevented for ${s.label}.`);
+      stock[s.id] = nextStock;
+    });
+
+    recordAudit(`Entry saved (${formatDate(date)}) — Used: ${totalGood}, Waste: ${totalWaste}`);
+    if (!saveMonth()) {
+      entries = prevEntries;
+      stock = prevStock;
+      restoreAuditLog(prevAudit);
+      return;
+    }
+
+    render();
+    clearForm(false);
+    showToast(`Saved: ${totalGood} used, ${totalWaste} wastage (${formatDate(date)})`);
+  } catch (err) {
+    console.error('addEntry error:', err);
+    alert('Failed to save daily entry due to an unexpected error.');
+  }
+}
+
+function clearForm(clearDate = false) {
+  ['good810', 'good1014', 'good1417', 'waste810', 'waste1014', 'waste1417'].forEach(id => {
+    const el = $(id);
+    if (el) el.value = '0';
+  });
+  $('reason').value = '';
+  if (clearDate) $('entryDate').value = '';
+}
+
+function deleteDate(date, ids) {
+  try {
+    if (storageRecoveryRequired) { alert("Browser storage requires recovery first. Restore a verified JSON backup or snapshot before deleting entries."); return; }
+    if (!confirm(`Delete all entries for ${formatDate(date)}? Stock will be restored.`)) return;
+    const prevEntries = entries.map(e => ({ ...e, good: { ...e.good }, waste: { ...e.waste } }));
+    const prevStock = { ...stock };
+    const prevAudit = snapshotAuditLog();
+
+    const gone = entries.filter(e => ids.includes(e.id));
+    const nextStock = { ...stock };
+    for (const entry of gone) {
+      for (const size of SIZES) {
+        const returned = safeAddQty(entryQty(entry, 'good', size.key), entryQty(entry, 'waste', size.key));
+        const next = returned === null ? null : safeAddQty(nextStock[size.id], returned);
+        if (next === null) throw new Error(`Stock return would exceed the safe limit for ${size.label}.`);
+        nextStock[size.id] = next;
+      }
+    }
+    stock = nextStock;
+    entries = entries.filter(e => !ids.includes(e.id));
+    recordAudit(`Deleted film entries for ${formatDate(date)} (stock restored)`);
+    if (!saveMonth()) {
+      entries = prevEntries;
+      stock = prevStock;
+      restoreAuditLog(prevAudit);
+      return;
+    }
+    render();
+    showToast(`Entries for ${formatDate(date)} deleted & stock restored.`, 'warn');
+  } catch (err) {
+    console.error('deleteDate error:', err);
+    alert('Could not delete date entries.');
+  }
+}
+
+function deleteDutyDate(date) {
+  try {
+    if (storageRecoveryRequired) { alert("Browser storage requires recovery first. Restore a verified JSON backup or snapshot before deleting duty records."); return; }
+    if (!confirm(`Delete duty record for ${formatDate(date)}?`)) return;
+    const prevDuty = JSON.parse(JSON.stringify(dutyAssignments));
+    delete dutyAssignments[date];
+    recordAudit(`Deleted duty assignment for ${formatDate(date)}`);
+    if (!saveMonth()) {
+      dutyAssignments = prevDuty;
+      return;
+    }
+    updateDutyNameOptions();
+    renderMonthlyDuty();
+    showToast(`Duty record for ${formatDate(date)} deleted.`, 'warn');
+  } catch (err) {
+    console.error('deleteDutyDate error:', err);
+    alert('Could not delete duty entry.');
+  }
+}
+
+function render() {
+  renderStock();
+
+  const grouped = {};
+  entries.forEach(e => {
+    if (!grouped[e.date]) grouped[e.date] = { ids: [], sizes: {} };
+    const day = grouped[e.date];
+    day.ids.push(e.id);
+    SIZES.forEach(s => {
+      if (!day.sizes[s.key]) day.sizes[s.key] = { good: 0, waste: 0, reasons: [] };
+      const row = day.sizes[s.key];
+      const g = entryQty(e, 'good', s.key);
+      const w = entryQty(e, 'waste', s.key);
+      row.good += g;
+      row.waste += w;
+      if (w > 0 && e.reason && !row.reasons.includes(e.reason)) row.reasons.push(e.reason);
+    });
+  });
+
+  const tbody = $('records');
+  const tableFragment = document.createDocumentFragment();
+
+  const t = totals();
+  let used = 0;
+  let wasted = 0;
+  SIZES.forEach(size => {
+    used += toSafeNonNegativeInt(t.good[size.key]);
+    wasted += toSafeNonNegativeInt(t.waste[size.key]);
+  });
+
+  const sortedDates = Object.keys(grouped).sort();
+  let serial = 0;
+
+  sortedDates.forEach((date, groupIdx) => {
+    const day = grouped[date];
+    const daySerial = ++serial;
+    const tr = document.createElement('tr');
+    tr.className = groupIdx % 2 === 0 ? 'group-odd' : 'group-even';
+
+    const tdSl = document.createElement('td');
+    tdSl.textContent = String(daySerial);
+    tdSl.style.fontWeight = '700';
+    tr.appendChild(tdSl);
+
+    const tdDate = document.createElement('td');
+    tdDate.textContent = formatDate(date);
+    tdDate.style.fontWeight = '700';
+    tr.appendChild(tdDate);
+
+    const reasonParts = [];
+    SIZES.forEach(size => {
+      const r = day.sizes[size.key];
+      const usedQty = toSafeNonNegativeInt(r.good);
+      const wasteQty = toSafeNonNegativeInt(r.waste);
+
+      const usedCell = document.createElement('td');
+      usedCell.className = 'used-cell';
+      usedCell.textContent = String(usedQty);
+      tr.appendChild(usedCell);
+
+      const wasteCell = document.createElement('td');
+      wasteCell.className = 'waste-cell';
+      wasteCell.textContent = String(wasteQty);
+      tr.appendChild(wasteCell);
+
+      if (wasteQty > 0 && r.reasons.length) {
+        reasonParts.push(`${size.label}: ${r.reasons.join('; ')}`);
+      }
+    });
+
+    const reasonCell = document.createElement('td');
+    reasonCell.className = 'reason-cell';
+    reasonCell.textContent = reasonParts.join(' | ');
+    tr.appendChild(reasonCell);
+
+    const deleteCell = document.createElement('td');
+    deleteCell.className = 'delete-col';
+    const btn = document.createElement('button');
+    btn.className = 'delete-btn';
+    btn.type = 'button';
+    btn.textContent = 'Delete';
+    btn.onclick = () => secureAction(() => deleteDate(date, day.ids));
+    deleteCell.appendChild(btn);
+    tr.appendChild(deleteCell);
+
+    tableFragment.appendChild(tr);
+  });
+
+  if (!sortedDates.length) {
+    const tr = document.createElement('tr');
+    const td = document.createElement('td');
+    td.colSpan = 10;
+    td.className = 'empty';
+    td.textContent = 'No entries for this month yet.';
+    tr.appendChild(td);
+    tableFragment.appendChild(tr);
+  }
+  tbody.replaceChildren(tableFragment);
+
+  SIZES.forEach(size => {
+    const usedCell = $(`registerUsed${size.id}`);
+    const wasteCell = $(`registerWaste${size.id}`);
+    if (usedCell) usedCell.textContent = String(toSafeNonNegativeInt(t.good[size.key]));
+    if (wasteCell) wasteCell.textContent = String(toSafeNonNegativeInt(t.waste[size.key]));
+  });
+  $('totalUsed').textContent = String(used);
+  $('totalWaste').textContent = String(wasted);
+
+  const breakdownHtml = kind => SIZES.map(size =>
+    `<span><em>${escHtml(size.label)}</em><b>${toSafeNonNegativeInt(t[kind][size.key])}</b></span>`
+  ).join('');
+
+  $('usedBreakdown').innerHTML = breakdownHtml('good');
+  $('wasteBreakdown').innerHTML = breakdownHtml('waste');
+
+  updateDutyNameOptions();
+  renderMonthlyDuty();
+  renderAuditLog();
+  updateBackupReminder();
+}
+
+function renderMonthlyDuty() {
+  const body = $('monthlyDutySummary');
+  if (!body) return;
+  const dutyFragment = document.createDocumentFragment();
+
+  const selMonth = toSafeNonNegativeInt($('month').value);
+  const selYear = toSafeNonNegativeInt($('year').value);
+  let serial = 0;
+  let groupIdx = 0;
+
+  Object.keys(dutyAssignments).sort().forEach(date => {
+    const parts = parseIsoDateParts(date);
+    if (!parts || parts.month !== selMonth || parts.year !== selYear) return;
+    const people = dutyAssignments[date] || [];
+    if (!people.length) return;
+
+    const daySerial = ++serial;
+    const rowClass = (groupIdx++) % 2 === 0 ? 'group-odd' : 'group-even';
+    const seenNames = new Set();
+
+    people.forEach((person, i) => {
+      const tr = document.createElement('tr');
+      tr.className = rowClass;
+
+      if (i === 0) {
+        const tdSl = document.createElement('td');
+        tdSl.rowSpan = people.length;
+        tdSl.textContent = String(daySerial);
+        tdSl.style.fontWeight = '700';
+        tr.appendChild(tdSl);
+
+        const tdDate = document.createElement('td');
+        tdDate.rowSpan = people.length;
+        tdDate.textContent = formatDate(date);
+        tdDate.style.fontWeight = '700';
+        tr.appendChild(tdDate);
+      }
+
+      const displayName = seenNames.has(person.name) ? '-------' : person.name;
+      seenNames.add(person.name);
+
+      [displayName, person.shift].forEach(value => {
+        const td = document.createElement('td');
+        td.textContent = String(value);
+        tr.appendChild(td);
+      });
+
+      if (i === 0) {
+        const tdAct = document.createElement('td');
+        tdAct.rowSpan = people.length;
+        tdAct.className = 'delete-col';
+        const btn = document.createElement('button');
+        btn.className = 'delete-btn';
+        btn.type = 'button';
+        btn.textContent = 'Delete';
+        btn.onclick = () => secureAction(() => deleteDutyDate(date));
+        tdAct.appendChild(btn);
+        tr.appendChild(tdAct);
+      }
+
+      dutyFragment.appendChild(tr);
+    });
+  });
+
+  if (!serial) {
+    const tr = document.createElement('tr');
+    const td = document.createElement('td');
+    td.colSpan = 5;
+    td.className = 'empty';
+    td.textContent = 'No duty records for this month.';
+    tr.appendChild(td);
+    dutyFragment.appendChild(tr);
+  }
+  body.replaceChildren(dutyFragment);
+}
+
+function saveDuty() {
+  try {
+    if (storageRecoveryRequired) { alert("Browser storage requires recovery first. Restore a verified JSON backup or snapshot before saving duty records."); return; }
+    const date = $('dutyDate').value;
+    const parts = parseIsoDateParts(date);
+    if (!parts) {
+      alert('Please select a valid Duty Date.');
+      $('dutyDate').focus();
+      return;
+    }
+
+    const name = resolveStaffValue('dutyName', 'dutyBtId');
+    if (name === null) {
+      alert('Please enter a valid B.T. Staff ID (letters/numbers) in the ID box.');
+      $('dutyBtId').focus();
+      return;
+    }
+    if (!name) {
+      alert('Please select a name for duty.');
+      $('dutyName').focus();
+      return;
+    }
+
+    const shift = $('dutyShift').value === 'Evening' ? 'Evening' : 'Morning';
+    const selMonth = toSafeNonNegativeInt($('month').value);
+    const selYear = toSafeNonNegativeInt($('year').value);
+    if (parts.month !== selMonth || parts.year !== selYear) {
+      alert('The duty date must belong to the currently selected Month and Year.');
+      return;
+    }
+
+    const list = Array.isArray(dutyAssignments[date]) ? [...dutyAssignments[date]] : [];
+    if (list.some(p => p.name === name && p.shift === shift)) {
+      alert('This staff member is already added for this shift on this date.');
+      return;
+    }
+    if (list.length >= 2) {
+      alert('Maximum two duty entries allowed per day.');
+      return;
+    }
+
+    const previous = JSON.parse(JSON.stringify(dutyAssignments));
+    list.push({ name, shift });
+    dutyAssignments[date] = list;
+
+    recordAudit(`Duty added (${formatDate(date)}): ${name} — ${shift}`);
+    if (!saveMonth()) {
+      dutyAssignments = previous;
+      return;
+    }
+
+    updateDutyNameOptions();
+    renderMonthlyDuty();
+    clearDutyForm(false);
+    showToast(`Duty added: ${name} (${shift})`);
+  } catch (err) {
+    console.error('saveDuty error:', err);
+    alert('Failed to save duty entry.');
+  }
+}
+
+function updateDutyNameOptions() {
+  const date = $('dutyDate').value;
+  const list = dutyAssignments[date] || [];
+  const usedNames = new Set(list.map(p => p.name));
+  const sel = $('dutyName');
+  if (!sel) return;
+
+  Array.from(sel.options).forEach(opt => {
+    if (!opt.value) return;
+    if (opt.value === 'B.T.') {
+      opt.textContent = 'B.T.';
+      return;
+    }
+    opt.textContent = usedNames.has(opt.value) ? '-------' : opt.value;
+  });
+}
+
+function clearDutyForm(clearDate = true) {
+  $('dutyName').value = '';
+  toggleBtField('dutyName', 'dutyBtId');
+  $('dutyShift').value = 'Morning';
+  if (clearDate) $('dutyDate').value = '';
+  updateDutyNameOptions();
+}
+
+function resetMonth() {
+  try {
+    if (storageRecoveryRequired) { alert("Browser storage requires recovery first. Restore a verified JSON backup or snapshot before clearing month data."); return; }
+    if (!confirm("Delete all entries and duty records for this month? Film quantities will be returned to Current Stock.")) return;
+    const prevEntries = entries.map(e => ({ ...e, good: { ...e.good }, waste: { ...e.waste } }));
+    const prevDuty = JSON.parse(JSON.stringify(dutyAssignments));
+    const prevStock = { ...stock };
+    const prevAudit = snapshotAuditLog();
+
+    const nextStock = { ...stock };
+    for (const entry of entries) {
+      for (const size of SIZES) {
+        const returned = safeAddQty(entryQty(entry, 'good', size.key), entryQty(entry, 'waste', size.key));
+        const next = returned === null ? null : safeAddQty(nextStock[size.id], returned);
+        if (next === null) throw new Error(`Stock return would exceed the safe limit for ${size.label}.`);
+        nextStock[size.id] = next;
+      }
+    }
+    stock = nextStock;
+
+    entries = [];
+    dutyAssignments = {};
+
+    recordAudit(`Cleared entire month register (${$('periodLabel').value})`);
+    if (!saveMonth()) {
+      entries = prevEntries;
+      dutyAssignments = prevDuty;
+      stock = prevStock;
+      restoreAuditLog(prevAudit);
+      return;
+    }
+
+    render();
+    renderMonthlyDuty();
+    showToast('Current month entries cleared & stock restored.', 'warn');
+  } catch (err) {
+    console.error('resetMonth error:', err);
+    alert('Failed to clear month data.');
+  }
+}
+
+/* ---------- Admin Password Security (PBKDF2 SHA-256) ---------- */
+
+function bytesToHex(bytes) {
+  return Array.from(bytes).map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+async function passwordDigest(password, saltHex) {
+  if (typeof saltHex !== 'string' || !/^(?:[a-f0-9]{2}){16}$/i.test(saltHex)) throw new Error('Invalid authentication salt.');
+  const enc = new TextEncoder();
+  const saltBytes = new Uint8Array(saltHex.match(/.{2}/g).map(x => parseInt(x, 16)));
+  const key = await crypto.subtle.importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveBits']);
+  const bits = await crypto.subtle.deriveBits(
+    { name: 'PBKDF2', salt: saltBytes, iterations: AUTH_ITERATIONS, hash: 'SHA-256' },
+    key,
+    256
+  );
+  return bytesToHex(new Uint8Array(bits));
+}
+
+async function setInitialPassword() {
+  const first = prompt('Create an admin password (minimum 8 characters). Keep it safe; it cannot be recovered.');
+  if (first === null) return false;
+  if (first.length < 8) {
+    alert('Password must contain at least 8 characters.');
+    return false;
+  }
+  const second = prompt('Confirm the admin password.');
+  if (first !== second) {
+    alert('Passwords did not match.');
+    return false;
+  }
+  const salt = crypto.getRandomValues(new Uint8Array(16));
+  const saltHex = bytesToHex(salt);
+  const hash = await passwordDigest(first, saltHex);
+  localStorage.setItem(AUTH_KEY, JSON.stringify({ salt: saltHex, hash, iterations: AUTH_ITERATIONS }));
+  showToast('Admin password created. Protected actions now require it.');
+  return true;
+}
+
+async function authorizeProtectedAction() {
+  try {
+    if (typeof crypto === 'undefined' || !crypto.subtle || !crypto.getRandomValues) {
+      throw new Error('Secure WebCrypto PBKDF2 is unavailable in this browser context. Open via HTTPS/localhost or a modern browser.');
+    }
+    const record = safeParse(localStorage.getItem(AUTH_KEY));
+    if (!record || !record.salt || !record.hash) return await setInitialPassword();
+    const entered = prompt('Admin password required to continue.');
+    if (entered === null) return false;
+    const hash = await passwordDigest(entered, record.salt);
+    if (hash !== record.hash) {
+      alert('Incorrect password. Action cancelled.');
+      return false;
+    }
+    return true;
+  } catch (err) {
+    alert(err.message || 'Password verification failed.');
+    return false;
+  }
+}
+
+async function secureAction(action) {
+  try {
+    if (await authorizeProtectedAction()) {
+      const result = action();
+      if (result && typeof result.then === 'function') await result;
+    }
+  } catch (err) {
+    console.error('Protected action failed:', err);
+    showToast(`Action failed: ${err.message || 'Unexpected error'}`, 'error', 5000);
+  }
+}
+
+async function requestRestore() {
+  if (await authorizeProtectedAction()) {
+    restoreAuthorized = true;
+    $('backupFile').click();
+  }
+}
+
+async function changeAdminPassword() {
+  if (!(await authorizeProtectedAction())) return;
+  const first = prompt('Enter the new admin password (minimum 8 characters).');
+  if (first === null) return;
+  if (first.length < 8) {
+    alert('Password must contain at least 8 characters.');
+    return;
+  }
+  const second = prompt('Confirm the new password.');
+  if (first !== second) {
+    alert('Passwords did not match.');
+    return;
+  }
+  const salt = crypto.getRandomValues(new Uint8Array(16));
+  const saltHex = bytesToHex(salt);
+  const hash = await passwordDigest(first, saltHex);
+  localStorage.setItem(AUTH_KEY, JSON.stringify({ salt: saltHex, hash, iterations: AUTH_ITERATIONS }));
+  recordAudit('Admin password updated');
+  persistDatabase(false);
+  showToast('Admin password updated successfully.');
+}
+
+/* ---------- Theme, Rolling Snapshot Recovery & Backup / Restore ---------- */
+
+function toggleTheme() {
+  const dark = !document.body.classList.contains('dark');
+  document.body.classList.toggle('dark', dark);
+  try {
+    localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light');
+  } catch (_e) {}
+  $('themeToggle').textContent = dark ? '☀ Light' : '☾ Dark';
+}
+
+function loadTheme() {
+  let dark = false;
+  try {
+    dark = localStorage.getItem(THEME_KEY) === 'dark';
+  } catch (_e) {}
+  document.body.classList.toggle('dark', dark);
+  $('themeToggle').textContent = dark ? '☀ Light' : '☾ Dark';
+}
+
+async function restoreFromSnapshot() {
+  try {
+    const available = [];
+    for (let idx = 0; idx < SNAPSHOT_KEYS.length; idx++) {
+      const key = SNAPSHOT_KEYS[idx];
+      const parsed = safeParse(localStorage.getItem(key));
+      const sanitized = sanitizeDatabaseObject(parsed);
+      if (sanitized) {
+        const entryTotal = Object.values(sanitized.months).reduce((acc, month) => acc + month.entries.length, 0);
+        available.push({ source: `Local Slot ${idx + 1}`, data: sanitized, updatedAt: sanitized.updatedAt || 'Unknown time', entryTotal, sortTime: timestampValue(sanitized.updatedAt) });
+      }
+    }
+    const idbRows = await readIndexedDBSnapshots();
+    idbRows.forEach((row, idx) => {
+      const sanitized = sanitizeDatabaseObject(row.payload);
+      if (!sanitized) return;
+      const entryTotal = Object.values(sanitized.months).reduce((acc, month) => acc + month.entries.length, 0);
+      available.push({ source: `IndexedDB Snapshot ${idx + 1}`, data: sanitized, updatedAt: row.createdAt || sanitized.updatedAt || 'Unknown time', entryTotal, sortTime: timestampValue(row.createdAt || sanitized.updatedAt) });
+    });
+    available.sort((a, b) => b.sortTime - a.sortTime);
+
+    if (!available.length) {
+      showToast('No verified automatic snapshots are available.', 'warn');
+      return;
+    }
+    const menu = available.map((snapshot, idx) =>
+      `${idx + 1}. ${snapshot.source}: ${snapshot.updatedAt} (${snapshot.entryTotal} entries)`
+    ).join('\n');
+    const choice = prompt(`Choose a verified Auto-Snapshot number (1-${available.length}):\n\n${menu}`, '1');
+    if (choice === null) return;
+    const index = Number(String(choice).trim()) - 1;
+    if (!Number.isInteger(index) || !available[index]) {
+      alert('Invalid snapshot number selected.');
+      return;
+    }
+    if (!confirm(`Restore ${available[index].source}? Current browser state will be replaced.`)) return;
+
+    const previousDatabase = database;
+    const previousStock = { ...stock };
+    const previousRecoveryState = storageRecoveryRequired;
+    database = available[index].data;
+    storageRecoveryRequired = false;
+    recordAudit(`Recovered state from ${available[index].source}`);
+    if (!persistDatabase(false, true)) {
+      database = previousDatabase;
+      stock = previousStock;
+      storageRecoveryRequired = previousRecoveryState;
+      showToast('Snapshot restore was not committed. Current data remains active.', 'error', 5000);
+      return;
+    }
+    stock = { ...database.stock };
+    extendYearOptionsFromDatabase();
+    loadMonth();
+    render();
+    showToast('Verified auto-snapshot restored successfully.');
+  } catch (err) {
+    console.error('Snapshot restore error:', err);
+    showToast(`Snapshot recovery failed: ${err.message || 'Unexpected error'}`, 'error', 6000);
+  }
+}
+
+function downloadBackup() {
+  try {
+    if (storageRecoveryRequired && !databaseHasUsefulData(database)) {
+      alert('Browser data needs recovery. A blank backup will not be created. Restore a verified snapshot or valid JSON backup first.');
+      return;
+    }
+    database.months[monthKey()] = { entries, dutyAssignments };
+    database.stock = { ...stock };
+    database.updatedAt = nextDatabaseTimestamp(database.updatedAt);
+    database.lastBackupAt = new Date().toISOString();
+    database.lastBackupEntryCount = countAllEntries();
+    database.lastBackupMonthKey = monthKey();
+    recordAudit('Exported Full JSON Backup');
+    const savedToBrowser = persistDatabase(false);
+
+    const payload = {
+      ...database,
+      orgConfig: {
+        orgName: orgConfig.orgName,
+        location: orgConfig.location,
+        dept: orgConfig.dept,
+        staff: Array.isArray(orgConfig.staff) ? [...orgConfig.staff] : ['B.T.']
+      },
+      checksum: computeIntegrityHash(database),
+      backupCreatedAt: database.lastBackupAt,
+      app: 'PRAAVA X-RAY FILM REGISTER'
+    };
+
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `PRAAVA_FILM_REGISTER_FULL_BACKUP_${dateToday()}.json`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+    setStatusMessage(savedToBrowser ? 'Full JSON backup downloaded. Store a copy safely on Google Drive / PC.' : 'Backup file downloaded, but browser save failed. Keep this file safely outside the browser.', savedToBrowser ? 'success' : 'error');
+    showToast(savedToBrowser ? 'Full JSON backup downloaded.' : 'Backup downloaded; browser save failed. Keep the file safely.', savedToBrowser ? 'success' : 'warn', 5000);
+    updateBackupReminder();
+  } catch (err) {
+    alert(`Backup could not be created: ${err.message}`);
+  }
+}
+
+async function restoreBackup(event) {
+  try {
+    if (!restoreAuthorized) {
+      if (!(await authorizeProtectedAction())) {
+        if (event && event.target) event.target.value = '';
+        return;
+      }
+    }
+    restoreAuthorized = false;
+
+    const file = event && event.target && event.target.files && event.target.files[0];
+    if (!file) return;
+    if (file.size > 50 * 1024 * 1024) throw new Error('Backup file is unusually large (over 50 MB). Restore was cancelled for safety.');
+    if (!confirm('Restore this backup? It will replace currently stored data in this browser.')) return;
+
+    const text = await file.text();
+    let imported;
+    try {
+      imported = JSON.parse(text);
+    } catch (_parseError) {
+      throw new Error('The selected file is not valid JSON. No data was changed.');
+    }
+    const clean = validateBackupStructure(imported);
+
+    const prevDb = database;
+    const prevStock = { ...stock };
+    const prevRecoveryState = storageRecoveryRequired;
+    database = clean;
+    storageRecoveryRequired = false;
+    recordAudit(`Restored database from JSON backup (${String(file.name || 'backup.json').slice(0, 120)})`);
+    database.updatedAt = nextDatabaseTimestamp(database.updatedAt);
+    if (!persistDatabase(false, true)) {
+      database = prevDb;
+      stock = prevStock;
+      storageRecoveryRequired = prevRecoveryState;
+      throw new Error('Could not commit the validated backup to browser storage. Existing data remains active.');
+    }
+
+    if (imported && imported.orgConfig && typeof imported.orgConfig === 'object') {
+      const imp = imported.orgConfig;
+      if (typeof imp.orgName === 'string' && imp.orgName.trim() && imp.orgName.trim().toUpperCase() !== 'UNREGISTERED ORGANIZATION') {
+        const savedLic = safeParse(localStorage.getItem(LICENSE_KEY_STORE));
+        if (savedLic && savedLic.key && verifyLicenseKey(imp.orgName.trim(), savedLic.key).valid) {
+          orgConfig.orgName = imp.orgName.trim();
+        }
+      }
+      if (typeof imp.location === 'string' && imp.location.trim()) orgConfig.location = imp.location.trim();
+      if (typeof imp.dept === 'string' && imp.dept.trim()) orgConfig.dept = imp.dept.trim();
+      if (Array.isArray(imp.staff)) {
+        const cleanedStaff = imp.staff.map(s => String(s ?? '').trim()).filter(Boolean);
+        if (!cleanedStaff.includes('B.T.')) cleanedStaff.push('B.T.');
+        orgConfig.staff = cleanedStaff;
+        STAFF = cleanedStaff;
+      }
+      saveOrgConfigToStorage();
+      applyOrgConfigToUI();
+    }
+    stock = { ...database.stock };
+    extendYearOptionsFromDatabase();
+    loadMonth();
+    render();
+    renderMonthlyDuty();
+    updateBackupReminder();
+    showToast('Backup restored and verified successfully.');
+  } catch (err) {
+    console.error('JSON restore failed:', err);
+    alert(`Restore failed: ${err.message || 'Unexpected error'}`);
+  } finally {
+    if (event && event.target) event.target.value = '';
+  }
+}
+
+/* ---------- PDF Print & Excel (.xls) Export ---------- */
+
+function printRegister() {
+  updatePeriodLabel();
+  // Refresh the PDF closing-stock figures from the latest saved live balance.
+  renderStock();
+  const asOf = $('printStockAsOf');
+  if (asOf) asOf.textContent = `Current printer balance for ${$('periodLabel').value} • captured on ${formatDate(dateToday())}`;
+  window.print();
+}
+
+function exportCSV() {
+  try {
+    const monthName = $('month').selectedOptions[0]?.text || '';
+    const yearStr = $('year').value || '';
+    const period = `${monthName} ${yearStr}`.trim();
+    const selMonth = toSafeNonNegativeInt($('month').value);
+    const selYear = toSafeNonNegativeInt(yearStr);
+
+    let dutyRows = '';
+    let dutySl = 0;
+    Object.keys(dutyAssignments).sort().forEach(date => {
+      const parts = parseIsoDateParts(date);
+      if (!parts || parts.month !== selMonth || parts.year !== selYear) return;
+      const people = dutyAssignments[date] || [];
+      if (!people.length) return;
+      const sl = ++dutySl;
+      const seen = new Set();
+
+      people.forEach((p, i) => {
+        const nameDisplay = seen.has(p.name) ? '-------' : p.name;
+        seen.add(p.name);
+        dutyRows += '<tr>';
+        if (i === 0) {
+          dutyRows += `<td rowspan="${people.length}" style="font-weight:bold;text-align:center;vertical-align:middle;mso-number-format:'0'">${sl}</td>`;
+          dutyRows += `<td rowspan="${people.length}" style="font-weight:bold;text-align:center;vertical-align:middle;mso-number-format:'\\@'">${escHtml(formatDate(date))}</td>`;
+        }
+        dutyRows += `<td colspan="6" style="text-align:center;vertical-align:middle;mso-number-format:'\\@'">${escHtml(nameDisplay)}</td>`;
+        dutyRows += `<td colspan="2" style="text-align:center;vertical-align:middle;mso-number-format:'\\@'">${escHtml(p.shift)}</td>`;
+        dutyRows += '</tr>';
+      });
+    });
+
+    if (!dutyRows) {
+      dutyRows = '<tr><td colspan="10" style="text-align:center;color:#64748b">No duty records for this month.</td></tr>';
+    }
+
+    const t = totals();
+    const used810 = toSafeNonNegativeInt(t.good['8 x 10']);
+    const used1014 = toSafeNonNegativeInt(t.good['10 x 14']);
+    const used1417 = toSafeNonNegativeInt(t.good['14 x 17']);
+    const waste810 = toSafeNonNegativeInt(t.waste['8 x 10']);
+    const waste1014 = toSafeNonNegativeInt(t.waste['10 x 14']);
+    const waste1417 = toSafeNonNegativeInt(t.waste['14 x 17']);
+    const sumUsed = used810 + used1014 + used1417;
+    const sumWaste = waste810 + waste1014 + waste1417;
+    const sumTotal = sumUsed + sumWaste;
+
+    const grouped = {};
+    entries.forEach(e => {
+      if (!grouped[e.date]) grouped[e.date] = { sizes: {} };
+      const day = grouped[e.date];
+      SIZES.forEach(s => {
+        if (!day.sizes[s.key]) day.sizes[s.key] = { good: 0, waste: 0, reasons: [] };
+        const row = day.sizes[s.key];
+        const g = entryQty(e, 'good', s.key);
+        const w = entryQty(e, 'waste', s.key);
+        row.good += g;
+        row.waste += w;
+        if (w > 0 && e.reason && !row.reasons.includes(e.reason)) row.reasons.push(e.reason);
+      });
+    });
+
+    let regRows = '';
+    let regSl = 0;
+    let totalUsed = 0;
+    let totalWaste = 0;
+    const sizeTotals = {};
+    SIZES.forEach(size => sizeTotals[size.key] = { good: 0, waste: 0 });
+
+    Object.keys(grouped).sort().forEach(date => {
+      const day = grouped[date];
+      const reasons = [];
+      let cells = '';
+      SIZES.forEach(size => {
+        const r = day.sizes[size.key];
+        const gQty = toSafeNonNegativeInt(r.good);
+        const wQty = toSafeNonNegativeInt(r.waste);
+        sizeTotals[size.key].good += gQty;
+        sizeTotals[size.key].waste += wQty;
+        totalUsed += gQty;
+        totalWaste += wQty;
+        cells += `<td style="text-align:center;background:#eef8ff;color:#174f78;font-weight:bold;mso-number-format:'0'">${gQty}</td>`;
+        cells += `<td style="text-align:center;background:#fff2f2;color:#c62828;font-weight:bold;mso-number-format:'0'">${wQty}</td>`;
+        if (wQty > 0 && r.reasons.length) reasons.push(`${size.label}: ${r.reasons.join('; ')}`);
+      });
+      regRows += `<tr><td style="font-weight:bold;text-align:center">${++regSl}</td>`;
+      regRows += `<td style="font-weight:bold;text-align:center;mso-number-format:'\@'">${escHtml(formatDate(date))}</td>`;
+      regRows += cells;
+      regRows += `<td colspan="2" style="text-align:left;white-space:normal">${escHtml(reasons.join(' | '))}</td></tr>`;
+    });
+
+    if (!regRows) {
+      regRows = '<tr><td colspan="10" style="text-align:center;color:#64748b">No entries for this month yet.</td></tr>';
+    }
+
+    const excelHtml = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">
+<head>
+<meta charset="UTF-8">
+<style>
+body{font-family:Arial,sans-serif;font-size:10.5pt}
+table{border-collapse:collapse;width:100%}
+th,td{border:1px solid #94a3b8;padding:6px 8px;vertical-align:middle}
+.title{font-size:14pt;font-weight:bold;color:#17466b;text-align:center;border:none}
+.sub{font-size:10.5pt;font-weight:bold;color:#334155;text-align:center;border:none}
+.sec{font-size:11pt;font-weight:bold;color:#17466b;background:#e6f0f8;text-align:left}
+.hdr th{background:#17466b;color:#ffffff;font-weight:bold;text-align:center}
+.tot td{background:#eaf1f8;font-weight:bold;text-align:center}
+</style>
+</head>
+<body>
+<table>
+ <tr><td colspan="10" class="title">${escHtml(orgConfig.orgName.toUpperCase())} — ${escHtml(orgConfig.location.toUpperCase())}</td></tr>
+ <tr><td colspan="10" class="sub">${escHtml(orgConfig.dept.toUpperCase())} — MONTHLY FILM REGISTER (${escHtml(period)})</td></tr>
+ <tr><td colspan="10" style="border:none;height:8px"></td></tr>
+
+ <tr><td colspan="10" class="sec">MONTHLY DUTY SUMMARY</td></tr>
+ <tr class="hdr"><th>SL</th><th>Date</th><th colspan="6">Medical Technologist</th><th colspan="2">Shift</th></tr>
+ ${dutyRows}
+ <tr><td colspan="10" style="border:none;height:12px"></td></tr>
+
+ <tr><td colspan="10" class="sec">USES SUMMARY (${escHtml(period)})</td></tr>
+ <tr class="hdr">
+  <th colspan="2">Category</th>
+  <th>8 × 10 (Pcs)</th>
+  <th>10 × 14 (Pcs)</th>
+  <th>14 × 17 (Pcs)</th>
+  <th colspan="5">Total (Pcs)</th>
+ </tr>
+ <tr>
+  <td colspan="2" style="font-weight:bold;text-align:center;background:#eef8ff;color:#174f78">FILMS USED (PCS)</td>
+  <td style="text-align:center;mso-number-format:'0'">${used810}</td>
+  <td style="text-align:center;mso-number-format:'0'">${used1014}</td>
+  <td style="text-align:center;mso-number-format:'0'">${used1417}</td>
+  <td colspan="5" style="font-weight:bold;text-align:center;background:#eef8ff;color:#174f78;mso-number-format:'0'">${sumUsed}</td>
+ </tr>
+ <tr>
+  <td colspan="2" style="font-weight:bold;text-align:center;background:#fff0f0;color:#b83232">WASTAGE (PCS)</td>
+  <td style="text-align:center;color:#c62828;mso-number-format:'0'">${waste810}</td>
+  <td style="text-align:center;color:#c62828;mso-number-format:'0'">${waste1014}</td>
+  <td style="text-align:center;color:#c62828;mso-number-format:'0'">${waste1417}</td>
+  <td colspan="5" style="font-weight:bold;text-align:center;background:#fff0f0;color:#b83232;mso-number-format:'0'">${sumWaste}</td>
+ </tr>
+ <tr><td colspan="10" style="border:none;height:12px"></td></tr>
+
+ <tr><td colspan="10" class="sec">MONTHLY FILM REGISTER</td></tr>
+ <tr class="hdr">
+  <th rowspan="2">SL</th><th rowspan="2">Date</th>
+  <th colspan="2">8 × 10</th><th colspan="2">10 × 14</th><th colspan="2">14 × 17</th>
+  <th rowspan="2" colspan="2">Wastage Reason</th>
+ </tr>
+ <tr class="hdr"><th>Used</th><th>Wastage</th><th>Used</th><th>Wastage</th><th>Used</th><th>Wastage</th></tr>
+ ${regRows}
+ <tr class="tot"><td colspan="2">MONTHLY TOTAL</td>
+  <td>${sizeTotals['8 x 10'].good}</td><td style="color:#c62828">${sizeTotals['8 x 10'].waste}</td>
+  <td>${sizeTotals['10 x 14'].good}</td><td style="color:#c62828">${sizeTotals['10 x 14'].waste}</td>
+  <td>${sizeTotals['14 x 17'].good}</td><td style="color:#c62828">${sizeTotals['14 x 17'].waste}</td>
+  <td colspan="2"></td></tr>
+ <tr><td colspan="10" style="border:none;height:12px"></td></tr>
+ <tr><td colspan="10" class="sec">MONTH-END CLOSING STOCK</td></tr>
+ <tr class="tot">
+  <td colspan="4" style="text-align:left">END OF MONTH CURRENT STOCK</td>
+  <td colspan="2" style="text-align:center">8 × 10: ${toSafeNonNegativeInt(stock[810])} PCS</td>
+  <td colspan="2" style="text-align:center">10 × 14: ${toSafeNonNegativeInt(stock[1014])} PCS</td>
+  <td colspan="2" style="text-align:center">14 × 17: ${toSafeNonNegativeInt(stock[1417])} PCS</td>
+ </tr>
+ <tr><td colspan="10" style="border:none;text-align:right;font-size:8.5pt;color:#64748b">Current printer balance captured on ${escHtml(formatDate(dateToday()))}</td></tr>
+</table>
+</body>
+</html>`;
+
+    const blob = new Blob(['\uFEFF' + excelHtml], { type: 'application/vnd.ms-excel;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `${(orgConfig.orgName || 'RADXIS').replace(/[^a-zA-Z0-9_-]+/g, '_')}_Monthly_Film_Register_${yearStr}_${String(selMonth + 1).padStart(2, '0')}.xls`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+    setStatusMessage(`Excel (.xls) file exported accurately for ${period}.`, 'success');
+    showToast(`Excel (.xls) exported for ${period}.`);
+  } catch (err) {
+    console.error('exportCSV error:', err);
+    alert('Failed to export Excel file.');
+  }
+}
+
+/* ---------- Global Runtime Error Guard ---------- */
+window.addEventListener('error', event => {
+  runtimeErrorCount += 1;
+  console.error('RADXIS runtime error:', event.error || event.message);
+  setHealthBadge('DB: APP ERROR — CHECK CONSOLE', 'err');
+  setStatusMessage('An unexpected application error occurred. Do not clear browser storage; export a backup if the app is still responsive.', 'error');
+  showToast('Unexpected app error detected. Please export a backup and reload safely.', 'error', 6000);
+});
+
+window.addEventListener('unhandledrejection', event => {
+  runtimeErrorCount += 1;
+  console.error('RADXIS unhandled async error:', event.reason);
+  setHealthBadge('DB: ASYNC ERROR — CHECK STATUS', 'err');
+  setStatusMessage('An asynchronous operation failed. Check the status bar and verify your latest save.', 'error');
+  showToast('A background operation failed. Verify storage status before continuing.', 'warn', 6000);
+});
+
+/* ---------- Cross-Tab Synchronization & Initialization ---------- */
+
+function syncFromExternalStorage() {
+  try {
+    readDatabase();
+    stock = { ...database.stock };
+    extendYearOptionsFromDatabase();
+    loadMonth();
+    render();
+    setHealthBadge('DB: SYNCED FROM OTHER TAB', 'warn');
+    setStatusMessage('Register updated from another open RADXIS tab. Any pending unsaved edit should be re-entered.', 'normal');
+    showToast('Synced verified updates from another RADXIS tab.', 'warn');
+  } catch (err) {
+    console.error('Cross-tab sync failed:', err);
+    setHealthBadge('DB: SYNC WARNING', 'err');
+    showToast('Could not sync another tab update. Reload the page before saving.', 'error', 5000);
+  }
+}
+
+window.addEventListener('storage', event => {
+  if (event.key === ORG_CONFIG_STORE) {
+    try {
+      loadOrgConfig();
+      applyOrgConfigToUI();
+      render();
+      renderMonthlyDuty();
+    } catch (err) {
+      console.warn('External orgConfig sync failed:', err);
+    }
+    return;
+  }
+  if (event.key === LICENSE_KEY_STORE) {
+    try {
+      checkLicenseOnLoad();
+    } catch (err) {
+      console.warn('External license sync failed:', err);
+    }
+    return;
+  }
+  if (event.key !== DB_KEY) return;
+  if (isSavingLocally) {
+    pendingExternalSync = true;
+    return;
+  }
+  syncFromExternalStorage();
+});
+
+function changePeriod() {
+  updatePeriodLabel();
+  loadMonth();
+  render();
+  renderMonthlyDuty();
+  updateBackupReminder();
+}
+
+$('month').addEventListener('change', changePeriod);
+$('year').addEventListener('change', changePeriod);
+$('dutyDate').addEventListener('change', updateDutyNameOptions);
+
+
+/* ---------- Organization License Lock & Dynamic Setup ---------- */
+
+function generateChecksum(str) {
+  let h1 = 0xdeadbeef ^ str.length;
+  let h2 = 0x41c6ce57 ^ str.length;
+  for (let i = 0, ch; i < str.length; i++) {
+    ch = str.charCodeAt(i);
+    h1 = Math.imul(h1 ^ ch, 2654435761);
+    h2 = Math.imul(h2 ^ ch, 1597334677);
+  }
+  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+  h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+  return ((h2 >>> 0).toString(16).padStart(8, '0') + (h1 >>> 0).toString(16).padStart(8, '0')).toUpperCase().slice(0, 8);
+}
+
+function verifyLicenseKey(orgName, key) {
+  if (!orgName || !key) return { valid: false, msg: 'Organization name and key required.' };
+  const parts = key.trim().toUpperCase().split('-');
+  if (parts.length !== 3 || parts[0] !== 'RADX') {
+    return { valid: false, msg: 'Invalid license key format.' };
+  }
+  const expiryStr = parts[1];
+  const providedSig = parts[2];
+  const normalizedOrg = orgName.trim().toUpperCase();
+  const expectedSig = generateChecksum(`${normalizedOrg}|${expiryStr}|${LICENSE_SECRET}`);
+
+  if (providedSig !== expectedSig) {
+    return { valid: false, msg: 'License key does not match this Organization Name.' };
+  }
+  if (expiryStr !== 'LIFETIME') {
+    const expYear = Number(expiryStr.slice(0, 4));
+    const expMonth = Number(expiryStr.slice(4, 6)) - 1;
+    const expDay = Number(expiryStr.slice(6, 8));
+    const expDate = new Date(expYear, expMonth, expDay, 23, 59, 59);
+    if (isNaN(expDate.getTime()) || new Date() > expDate) {
+      return { valid: false, msg: `License expired on ${expiryStr.slice(6,8)}/${expiryStr.slice(4,6)}/${expiryStr.slice(0,4)}.` };
+    }
+  }
+  return { valid: true, orgName: orgName.trim(), expiry: expiryStr };
+}
+
+function checkLicenseOnLoad() {
+  const saved = safeParse(localStorage.getItem(LICENSE_KEY_STORE));
+  if (saved && saved.orgName && saved.key) {
+    const check = verifyLicenseKey(saved.orgName, saved.key);
+    if (check.valid) {
+      orgConfig.orgName = check.orgName;
+      $('licenseOverlay').style.display = 'none';
+      loadOrgConfig();
+      return true;
+    }
+  }
+  $('licenseOverlay').style.display = 'flex';
+  return false;
+}
+
+function activateLicense() {
+  const org = $('licOrgName').value.trim();
+  const key = $('licKeyInput').value.trim();
+  const res = verifyLicenseKey(org, key);
+  if (!res.valid) {
+    $('licError').textContent = res.msg;
+    return;
+  }
+  safeSetLocalStorage(LICENSE_KEY_STORE, JSON.stringify({ orgName: res.orgName, key: key.toUpperCase() }));
+  $('licError').textContent = '';
+  $('licenseOverlay').style.display = 'none';
+  orgConfig.orgName = res.orgName;
+  saveOrgConfigToStorage();
+  applyOrgConfigToUI();
+  showToast(`Software activated for ${res.orgName}!`, 'success', 4000);
+}
+
+function loadOrgConfig() {
+  const saved = safeParse(localStorage.getItem(ORG_CONFIG_STORE));
+  if (saved) {
+    orgConfig.location = saved.location || orgConfig.location;
+    orgConfig.dept = saved.dept || orgConfig.dept;
+    if (Array.isArray(saved.staff) && saved.staff.length) {
+      orgConfig.staff = saved.staff;
+    }
+  }
+  STAFF = orgConfig.staff;
+  applyOrgConfigToUI();
+}
+
+function saveOrgConfigToStorage() {
+  safeSetLocalStorage(ORG_CONFIG_STORE, JSON.stringify({
+    location: orgConfig.location,
+    dept: orgConfig.dept,
+    staff: orgConfig.staff
+  }));
+}
+
+function applyOrgConfigToUI() {
+  const h1 = document.querySelector('.header h1');
+  const loc = document.querySelector('.header .location');
+  const h2 = document.querySelector('.header h2');
+  if (h1) h1.textContent = orgConfig.orgName.toUpperCase();
+  if (loc) loc.textContent = orgConfig.location.toUpperCase();
+  if (h2) h2.textContent = orgConfig.dept.toUpperCase();
+  fillStaff();
+}
+
+function openSettingsModal() {
+  $('setOrgLocation').value = orgConfig.location;
+  $('setOrgDept').value = orgConfig.dept;
+  $('setStaffList').value = orgConfig.staff.join('\n');
+  $('settingsModal').classList.add('open');
+}
+
+function closeSettingsModal() {
+  $('settingsModal').classList.remove('open');
+}
+
+function saveDynamicSettings() {
+  orgConfig.location = $('setOrgLocation').value.trim() || 'LOCATION';
+  orgConfig.dept = $('setOrgDept').value.trim() || 'RADIOLOGY & IMAGING (X-RAY)';
+  const rawStaff = $('setStaffList').value.split('\n').map(s => s.trim()).filter(Boolean);
+  if (!rawStaff.includes('B.T.')) rawStaff.push('B.T.');
+  orgConfig.staff = rawStaff;
+  STAFF = rawStaff;
+  saveOrgConfigToStorage();
+  applyOrgConfigToUI();
+  recordAudit(`Organization settings updated (${orgConfig.location} / ${orgConfig.dept})`);
+  saveMonth();
+  closeSettingsModal();
+  showToast('Organization settings updated!');
+}
+
+checkLicenseOnLoad();
+setupPeriod();
+loadStock();
+loadMonth();
+loadTheme();
+
+const todayStr = dateToday();
+$('entryDate').value = todayStr;
+$('dutyDate').value = todayStr;
+render();
+updateStorageDiagnostics();
+updateBackupReminder();
+initDurableStorage();
+recoverFromIndexedDBIfNeeded().catch(err => {
+  console.error('IndexedDB recovery failed:', err);
+  showToast('Automatic mirror recovery was unavailable. Check your JSON backups.', 'warn', 5000);
+});
+</script>
+</body>
+</html>
